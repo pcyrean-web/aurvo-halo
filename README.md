@@ -1,6 +1,6 @@
-# AURVO Halo v4 — tek sahneli 3B tanıtım sayfası (UI/animasyon denemesi)
+# AURVO Halo v5 — tek sahneli 3B tanıtım sayfası (UI/animasyon denemesi)
 
-AURVO **kurgusal** bir elektrikli araç markasıdır. Tüm değerler, fiyatlar ve basın alıntıları örnektir. Form ve kayıtlar yalnızca tarayıcıda çalışır; ağ isteği, hesap veya arka uç yoktur. Konsept ve bölüm planı: [docs/concept-v4.md](docs/concept-v4.md).
+AURVO **kurgusal** bir elektrikli araç markasıdır. Tüm değerler, fiyatlar ve basın alıntıları örnektir. Form ve kayıtlar yalnızca tarayıcıda çalışır; ağ isteği, hesap veya arka uç yoktur. Konsept ve bölüm planı: [docs/concept-v4.md](docs/concept-v4.md); v5 tasarım denetimi ve düzeltmeler: [docs/audit-v5.md](docs/audit-v5.md).
 
 ## Çalıştırma
 ```bash

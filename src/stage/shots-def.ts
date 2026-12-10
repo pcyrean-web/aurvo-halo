@@ -7,7 +7,7 @@ export const SHOTS = {
   configCabin: shot({ az: 1.25, el: 0.78, dist: 7.6, fov: 30, ty: 0.55, tz: -0.1, welcome: 1, head: 0.4 }),
   configWheel: shot({ az: 1.32, el: 0.06, dist: 5.9, fov: 30, ty: 0.42, tz: 1.1, head: 0.4 }),
   hidden: shot({ az: 0.85, el: 0.16, dist: 12.7, fov: 28, ty: 0.55, vis: 0 }),
-  drive: shot({ az: -0.62, el: 0.07, dist: 12.4, fov: 28, ty: 0.55, head: 1, night: 0.25 }),
+  drive: shot({ az: -0.62, el: 0.07, dist: 12.4, fov: 28, ty: 0.55, head: 1 }),
   park: shot({ az: 2.45, el: 0.1, dist: 12.6, fov: 28, ty: 0.55, head: 0 }),
 } satisfies Record<string, Shot>;
 
