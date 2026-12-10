@@ -19,7 +19,7 @@ if (title) splitWords(title);
 initTheme();
 initNav();
 initDialog();
-initConfigurator(motion);
+initConfigurator();
 initCounters(motion);
 
 if (motion) {

@@ -50,16 +50,45 @@ test.describe("AURVO açılış sayfası", () => {
     await page.getByText("Standart · 82 kWh").click();
     await expect(price).toContainText("2.450.000");
     await expect(range).toHaveText("612 km");
-    await page.getByText('21" Bıçak').click();
-    await expect(range).toHaveText("594 km");
-    const body = await page.locator("[data-stage-svg]").evaluate((el) => getComputedStyle(el).getPropertyValue("--car-body").trim());
-    expect(body).toBe("#e6e8e3");
+    // Seçili renk görseli görünür, diğerleri gizli; erişilebilir ad seçili rengi yansıtır
+    const active = page.locator(".stage-pic.is-active");
+    await expect(active).toHaveCount(1);
+    await expect(active).toHaveAttribute("data-pic", "kutup");
+    await expect(active.locator("img")).toHaveAttribute("alt", /Kutup Beyazı/);
+    await expect.poll(() => active.locator("img").evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
     await page.getByRole("button", { name: "Yapılandırmayı kaydet" }).click();
     await expect(page.getByRole("status").filter({ hasText: "Kaydedildi" })).toBeVisible();
-    await expect(page).toHaveURL(/renk=kutup&jant=21&batarya=std/);
+    await expect(page).toHaveURL(/renk=kutup&batarya=std/);
     await page.goto("/");
     await expect(page.locator("#color-kutup")).toBeChecked();
-    await expect(price).toContainText("2.495.000");
+    await expect(price).toContainText("2.450.000");
+  });
+
+  test("görseller: hero ve yapılandırıcı gerçekten yüklenir, boyutları tanımlı (CLS), alt metinleri var", async ({ page }) => {
+    await page.goto("/");
+    const hero = page.locator(".hero-car img");
+    await expect(hero).toHaveAttribute("fetchpriority", "high");
+    await expect(hero).toHaveAttribute("alt", /AURVO Halo/);
+    await expect.poll(() => hero.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    const imgs = await page.locator("img").evaluateAll((els) => els.map((e) => ({ w: e.getAttribute("width"), h: e.getAttribute("height"), alt: e.getAttribute("alt"), lazy: e.getAttribute("loading") })));
+    for (const i of imgs) { expect(i.w).toBeTruthy(); expect(i.h).toBeTruthy(); expect(i.alt).not.toBeNull(); }
+    // 5 renkli görsel (kutup, obsidyen, iyon, kızıl, okyanus) yapılandırıcıda; renk değişince çapraz geçişle görünür
+    await page.locator("#yapilandir").scrollIntoViewIfNeeded();
+    await expect(page.locator(".stage-pic")).toHaveCount(5);
+    for (const id of ["obsidyen", "kizil", "okyanus"]) {
+      await page.locator(`label[for="color-${id}"]`).click();
+      const pic = page.locator(`.stage-pic[data-pic="${id}"]`);
+      await expect(pic).toHaveClass(/is-active/);
+      await expect.poll(() => pic.locator("img").evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    }
+  });
+
+  test("ikonlar tek kütüphaneden (Lucide) satır içi SVG olarak gelir", async ({ page }) => {
+    await page.goto("/");
+    const n = await page.locator("svg.lucide").count();
+    expect(n).toBeGreaterThanOrEqual(14);
+    const bad = await page.locator("svg.lucide").evaluateAll((els) => els.filter((e) => e.getAttribute("stroke-width") !== "1.75" || e.getAttribute("aria-hidden") !== "true").length);
+    expect(bad).toBe(0);
   });
 
   test("bağlantıyı kopyala düğmesi geri bildirim verir", async ({ page }) => {
@@ -77,7 +106,7 @@ test.describe("AURVO açılış sayfası", () => {
   });
 
   test("geçersiz URL parametresi yok sayılır", async ({ page }) => {
-    await page.goto("/?renk=%3Cimg%20src%3Dx%3E&jant=20&batarya=std");
+    await page.goto("/?renk=%3Cimg%20src%3Dx%3E&batarya=std");
     await expect(page.locator("#color-iyon")).toBeChecked();
   });
 

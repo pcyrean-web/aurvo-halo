@@ -8,6 +8,7 @@
     <meta name="theme-color" content="#0f1a15" />
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" type="image/avif" href="/img/car-iyon-800.avif" imagesrcset="/img/car-iyon-480.avif 480w, /img/car-iyon-800.avif 800w, /img/car-iyon-948.avif 948w" imagesizes="(max-width: 1000px) 100vw, 960px" fetchpriority="high" />
     <script>
       (function () {
         var d = document.documentElement;
@@ -21,50 +22,6 @@
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
-  <defs>
-    <linearGradient id="g-shade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".38" stop-color="#fff" stop-opacity=".06"/>
-      <stop offset=".62" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".5"/>
-    </linearGradient>
-    <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3a4650"/><stop offset=".55" stop-color="#0c1013"/><stop offset="1" stop-color="#1a2228"/>
-    </linearGradient>
-    <radialGradient id="g-rim" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#5b6166"/><stop offset=".7" stop-color="#2b2f33"/><stop offset="1" stop-color="#16181a"/>
-    </radialGradient>
-    <radialGradient id="g-shadow" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
-    </radialGradient>
-    <g id="wheel">
-      <circle r="50" fill="#0b0c0d"/>
-      <circle r="35" fill="url(#g-rim)"/>
-      <g style="opacity: var(--aero, 1)">
-        <circle r="31" fill="none" stroke="#8a9096" stroke-opacity=".35" stroke-width="2"/>
-        <path d="M0-28A28 28 0 0 1 24.2 14M24.2 14A28 28 0 0 1-24.2 14M-24.2 14A28 28 0 0 1 0-28" fill="none" stroke="#c9cfd4" stroke-opacity=".25" stroke-width="5"/>
-      </g>
-      <g style="opacity: var(--blade, 0)" stroke="#d4d9dd" stroke-width="5" stroke-linecap="round">
-        <path d="M0-8V-31M7.6-2.5 29.5-9.6M4.7 6.5 18.2 25.1M-4.7 6.5-18.2 25.1M-7.6-2.5-29.5-9.6"/>
-      </g>
-      <circle r="7" fill="#9aa1a7"/>
-    </g>
-    <symbol id="car" viewBox="0 0 810 300">
-      <ellipse cx="405" cy="276" rx="380" ry="20" fill="url(#g-shadow)"/>
-      <circle cx="200" cy="224" r="62" fill="#0a0b0c"/><circle cx="628" cy="224" r="62" fill="#0a0b0c"/>
-      <path d="M40 206C40 186 52 172 82 166L160 152C220 116 310 88 425 84C515 82 570 104 616 134L722 152C752 157 768 172 770 192L771 210C771 219 766 224 757 224L692 224A64 64 0 0 0 564 224L264 224A64 64 0 0 0 136 224L56 224C46 224 40 218 40 206Z" style="fill: var(--car-body, #a9d63f); transition: fill var(--dur-3, .32s) ease"/>
-      <path d="M40 206C40 186 52 172 82 166L160 152C220 116 310 88 425 84C515 82 570 104 616 134L722 152C752 157 768 172 770 192L771 210C771 219 766 224 757 224L692 224A64 64 0 0 0 564 224L264 224A64 64 0 0 0 136 224L56 224C46 224 40 218 40 206Z" fill="url(#g-shade)"/>
-      <path d="M196 151C252 119 330 99 422 97C500 96 548 113 590 136L566 141L214 155Z" fill="url(#g-glass)"/>
-      <path d="M418 98L412 146" stroke="var(--car-body, #a9d63f)" stroke-width="7" style="stroke: var(--car-body, #a9d63f)"/>
-      <path d="M232 128C300 108 360 100 410 100" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>
-      <path d="M336 156L344 218M520 150L528 216" stroke="#000" stroke-opacity=".22" stroke-width="2"/>
-      <path d="M90 176L176 162M60 196H120" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
-      <path d="M698 160L762 176" stroke="#f4fff0" stroke-width="5" stroke-linecap="round"/>
-      <path d="M46 184L86 176" stroke="#ff4b3a" stroke-width="6" stroke-linecap="round"/>
-      <use href="#wheel" x="200" y="224"/>
-      <use href="#wheel" x="628" y="224"/>
-    </symbol>
-  </defs>
-</svg>
     <a class="skip-link" href="#icerik">İçeriğe geç</a>
 
     <header class="site-header" data-header>
@@ -84,13 +41,13 @@
         </nav>
         <div class="header-actions">
           <button class="icon-btn" type="button" data-theme-toggle aria-label="Açık temaya geç">
-            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+            <i data-lucide="sun" class="i-sun"></i>
+            <i data-lucide="moon" class="i-moon"></i>
           </button>
           <button class="btn btn-primary btn-sm hide-sm" type="button" data-open-dialog>Test sürüşü</button>
           <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
             <span class="sr-only">Menüyü aç</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+            <i data-lucide="menu"></i>
           </button>
         </div>
       </div>
@@ -104,7 +61,11 @@
           <p class="eyebrow hero-eyebrow" data-hero-fade>Yeni AURVO Halo · Elektrikli gran turismo</p>
           <h1 class="hero-title" id="hero-title" data-split>Sessizliğin <em>yeni hızı.</em></h1>
           <div class="hero-car" data-hero-car>
-            <svg role="img" aria-label="AURVO Halo, yandan görünüm" viewBox="0 0 810 300" style="--car-body: var(--hero-car)"><use href="#car"/></svg>
+            <picture>
+              <source type="image/avif" srcset="/img/car-iyon-480.avif 480w, /img/car-iyon-800.avif 800w, /img/car-iyon-948.avif 948w" sizes="(max-width: 1000px) 100vw, 960px" />
+              <source type="image/webp" srcset="/img/car-iyon-480.webp 480w, /img/car-iyon-800.webp 800w, /img/car-iyon-948.webp 948w" sizes="(max-width: 1000px) 100vw, 960px" />
+              <img src="/img/car-iyon-800.webp" width="948" height="286" alt="İyon yeşili AURVO Halo, yandan görünüm: alçak, akıcı hatlı elektrikli gran turismo" decoding="async" loading="eager" fetchpriority="high" />
+            </picture>
             <span class="hero-sweep" aria-hidden="true"></span>
           </div>
           <div class="hero-bottom">
@@ -116,7 +77,7 @@
           </div>
         </div>
         <button class="motion-toggle" type="button" aria-pressed="false" data-gl-toggle hidden>
-          <span class="dot" aria-hidden="true"></span><span data-gl-label>Arka plan hareketini durdur</span>
+          <i data-lucide="pause" class="i-pause"></i><i data-lucide="play" class="i-play"></i><span data-gl-label>Arka plan hareketini durdur</span>
         </button>
         <a class="scroll-cue" href="#tasarim" aria-label="Tasarım bölümüne in"><span aria-hidden="true"></span></a>
       </section>
@@ -134,35 +95,39 @@
                 <h3>0,19 Cd sürtünme katsayısı</h3>
                 <p>Kapalı ön yüz, aktif hava kanalları ve düz taban; otoyolda her 100 km'de daha az enerji.</p>
               </div>
-              <svg class="airflow" viewBox="0 0 600 220" aria-hidden="true">
-                <path class="flow" d="M0 60C180 60 240 40 330 40S520 70 600 70"/>
-                <path class="flow" d="M0 100C160 100 250 80 340 78S530 104 600 106"/>
-                <path class="flow" d="M0 140C170 140 260 122 350 120S520 140 600 142"/>
-                <path class="body" d="M70 190C70 176 84 168 104 165L170 154C220 126 290 108 360 106C430 106 470 122 506 142L560 152C580 156 588 166 588 180L588 190Z"/>
-              </svg>
+              <picture class="media">
+                <source type="image/avif" srcset="/img/tunel-640.avif 640w, /img/tunel-1280.avif 1280w" sizes="(max-width: 600px) 90vw, (max-width: 960px) 80vw, 640px" />
+                <source type="image/webp" srcset="/img/tunel-640.webp 640w, /img/tunel-1280.webp 1280w" sizes="(max-width: 600px) 90vw, (max-width: 960px) 80vw, 640px" />
+                <img src="/img/tunel-1280.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Rüzgâr tünelinde AURVO Halo: gövde üzerinden akan beyaz hava çizgileri" />
+              </picture>
             </li>
             <li class="card" data-reveal>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+              <i data-lucide="zap" class="icon"></i>
               <h3>800 V mimari</h3>
               <p>Daha ince kablolar, daha az ısı, daha hızlı şarj.</p>
             </li>
             <li class="card" data-reveal>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 7v5l3 2"/></svg>
+              <i data-lucide="timer" class="icon"></i>
               <h3>18 dk · %10–80</h3>
               <p>Kahven soğumadan yola devam.</p>
             </li>
-            <li class="card" data-reveal>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18c4-1 6-4 7-8 1 4 3 7 9 8M4 18h16"/></svg>
-              <h3>Tek parça cam tavan</h3>
-              <p>2,1 m² ısı yalıtımlı cam; kabine gökyüzü, güneşe kalkan.</p>
-            </li>
             <li class="card card-wide" data-reveal>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>
+              <picture class="media media-cabin">
+                <source type="image/avif" srcset="/img/kabin-576.avif 576w, /img/kabin-1152.avif 1152w" sizes="(max-width: 600px) 90vw, 420px" />
+                <source type="image/webp" srcset="/img/kabin-576.webp 576w, /img/kabin-1152.webp 1152w" sizes="(max-width: 600px) 90vw, 420px" />
+                <img src="/img/kabin-1152.webp" width="1152" height="864" loading="lazy" decoding="async" alt="AURVO Halo kabini: sade gösterge paneli, cam tavan ve açık yeşil dokuma koltuklar" />
+              </picture>
+              <i data-lucide="cloud-download" class="icon"></i>
               <h3>Kablosuz güncellemelerle her yıl yenilenir</h3>
               <p>Sürüş modları, şarj eğrisi ve kabin deneyimi; aracınız garajda dururken gelişir.</p>
             </li>
             <li class="card" data-reveal>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 20c-2-3-2-7 1-10s8-4 11-5c-1 3-2 8-5 11s-5 4-7 4Zm0 0 6-7"/></svg>
+              <i data-lucide="sunrise" class="icon"></i>
+              <h3>Tek parça cam tavan</h3>
+              <p>2,1 m² ısı yalıtımlı cam; kabine gökyüzü, güneşe kalkan.</p>
+            </li>
+            <li class="card" data-reveal>
+              <i data-lucide="leaf" class="icon"></i>
               <h3>%42 geri dönüştürülmüş kabin</h3>
               <p>Deri yok; okyanus plastiğinden örülmüş kumaşlar.</p>
             </li>
@@ -219,7 +184,11 @@
                   <circle cx="20" cy="200" r="7"/><circle cx="590" cy="70" r="7"/>
                 </svg>
                 <div class="story-car" data-story-car>
-                  <svg viewBox="0 0 810 300" style="--car-body: var(--hero-car)"><use href="#car"/></svg>
+                  <picture aria-hidden="true">
+              <source type="image/avif" srcset="/img/car-iyon-480.avif 480w, /img/car-iyon-800.avif 800w, /img/car-iyon-948.avif 948w" sizes="(max-width: 860px) 40vw, 320px" />
+              <source type="image/webp" srcset="/img/car-iyon-480.webp 480w, /img/car-iyon-800.webp 800w, /img/car-iyon-948.webp 948w" sizes="(max-width: 860px) 40vw, 320px" />
+              <img src="/img/car-iyon-800.webp" width="948" height="286" alt=""  decoding="async" loading="lazy" />
+            </picture>
                 </div>
               </div>
             </div>
@@ -238,7 +207,11 @@
             <div class="stage" data-reveal>
               <p class="stage-name" data-color-name>İyon Yeşili</p>
               <div class="stage-car" data-stage-car>
-                <svg role="img" aria-label="Seçilen renkte AURVO Halo" viewBox="0 0 810 300" data-stage-svg><use href="#car"/></svg>
+                <picture class="stage-pic is-active" data-pic="iyon">
+              <source type="image/avif" srcset="/img/car-iyon-480.avif 480w, /img/car-iyon-800.avif 800w, /img/car-iyon-948.avif 948w" sizes="(max-width: 960px) 92vw, 620px" />
+              <source type="image/webp" srcset="/img/car-iyon-480.webp 480w, /img/car-iyon-800.webp 800w, /img/car-iyon-948.webp 948w" sizes="(max-width: 960px) 92vw, 620px" />
+              <img src="/img/car-iyon-800.webp" width="948" height="286" alt="İyon yeşili AURVO Halo" decoding="async" loading="eager" data-car="iyon" />
+            </picture>
               </div>
               <div class="stage-floor" aria-hidden="true"></div>
             </div>
@@ -246,10 +219,6 @@
               <fieldset>
                 <legend>Renk</legend>
                 <div class="swatches" data-swatches></div>
-              </fieldset>
-              <fieldset>
-                <legend>Jant</legend>
-                <div class="options" data-options="wheel"></div>
               </fieldset>
               <fieldset>
                 <legend>Batarya</legend>
@@ -260,8 +229,8 @@
                 <div><span class="summary-label">Menzil</span><output data-range>—</output></div>
               </div>
               <div class="controls-actions">
-                <button class="btn btn-primary" type="button" data-save-config>Yapılandırmayı kaydet</button>
-                <button class="btn btn-ghost" type="button" data-copy-link>Bağlantıyı kopyala</button>
+                <button class="btn btn-primary" type="button" data-save-config><i data-lucide="save"></i><span>Yapılandırmayı kaydet</span></button>
+                <button class="btn btn-ghost" type="button" data-copy-link><i data-lucide="copy"></i><span>Bağlantıyı kopyala</span></button>
               </div>
               <p class="status" role="status" data-config-status></p>
               <p class="footnote" id="config-note">Fiyatlar örnektir. Kayıt yalnızca bu tarayıcıda tutulur; hiçbir veri gönderilmez.</p>
@@ -321,11 +290,11 @@
           </ul>
         </nav>
       </div>
-      <div class="wrap footer-bottom"><span>© 2026 AURVO (kurgusal)</span><a href="#ust">Başa dön ↑</a></div>
+      <div class="wrap footer-bottom"><span>© 2026 AURVO (kurgusal)</span><a href="#ust"><span>Başa dön</span><i data-lucide="arrow-up"></i></a></div>
     </footer>
 
     <dialog class="dialog" aria-labelledby="dialog-title" data-dialog>
-      <form method="dialog" class="dialog-close-form"><button class="icon-btn" value="cancel" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+      <form method="dialog" class="dialog-close-form"><button class="icon-btn" value="cancel" aria-label="Kapat"><i data-lucide="x"></i></button></form>
       <div data-dialog-body>
         <h2 id="dialog-title">Test sürüşü ayarla</h2>
         <p class="footnote">Demo formu: bilgiler hiçbir yere gönderilmez ve kaydedilmez.</p>

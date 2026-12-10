@@ -1,20 +1,20 @@
-import { BATTERIES, COLORS, computePrice, DEFAULT_CONFIG, describe, formatTRY, parseConfig, parseStoredConfig, rangeFor, serializeConfig, WHEELS, type Config } from "../lib/config";
+import { BATTERIES, COLORS, computePrice, DEFAULT_CONFIG, describe, formatTRY, parseConfig, parseStoredConfig, rangeFor, serializeConfig, type Config } from "../lib/config";
+import { carFallback, carSrcset, CAR_SIZE } from "../lib/images";
 
 const STORE_KEY = "aurvo-config";
 
-export function initConfigurator(motion: boolean): void {
+export function initConfigurator(): void {
   const root = document.querySelector<HTMLElement>("[data-configurator]");
   if (!root) return;
   const swatches = root.querySelector<HTMLElement>("[data-swatches]");
-  const wheelBox = root.querySelector<HTMLElement>('[data-options="wheel"]');
   const batteryBox = root.querySelector<HTMLElement>('[data-options="battery"]');
-  const svg = root.querySelector<SVGSVGElement>("[data-stage-svg]");
+  const carBox = root.querySelector<HTMLElement>("[data-stage-car]");
   const nameEl = root.querySelector<HTMLElement>("[data-color-name]");
   const priceEl = root.querySelector<HTMLOutputElement>("[data-price]");
   const rangeEl = root.querySelector<HTMLOutputElement>("[data-range]");
   const status = root.querySelector<HTMLElement>("[data-config-status]");
   const stage = root.querySelector<HTMLElement>(".stage");
-  if (!swatches || !wheelBox || !batteryBox || !svg || !nameEl || !priceEl || !rangeEl || !status || !stage) return;
+  if (!swatches || !batteryBox || !carBox || !nameEl || !priceEl || !rangeEl || !status || !stage) return;
 
   let cfg: Config = parseConfig(location.search) ?? parseStoredConfig(readStore()) ?? { ...DEFAULT_CONFIG };
 
@@ -52,16 +52,51 @@ export function initConfigurator(motion: boolean): void {
       box.append(wrap);
     }
   };
-  optionRow(wheelBox, "wheel", WHEELS, cfg.wheel);
   optionRow(batteryBox, "battery", BATTERIES, cfg.battery);
+
+  // Renk başına bir <picture>; üst üste dizilir, seçili olan görünür (çapraz geçiş CSS ile).
+  const base = import.meta.env.BASE_URL;
+  const pics = new Map<string, HTMLElement>();
+  const staticPic = carBox.querySelector<HTMLElement>("[data-pic]");
+  if (staticPic?.dataset.pic) pics.set(staticPic.dataset.pic, staticPic);
+  const makePic = (id: string, eager: boolean): HTMLElement => {
+    const pic = document.createElement("picture");
+    pic.className = "stage-pic";
+    pic.dataset.pic = id;
+    pic.setAttribute("aria-hidden", "true");
+    for (const [type, ext] of [["image/avif", "avif"], ["image/webp", "webp"]] as const) {
+      const s = document.createElement("source");
+      s.type = type; s.srcset = carSrcset(id, ext, base); s.sizes = "(max-width: 960px) 92vw, 620px";
+      pic.append(s);
+    }
+    const img = document.createElement("img");
+    img.src = carFallback(id, base); img.width = CAR_SIZE.width; img.height = CAR_SIZE.height;
+    img.alt = ""; img.decoding = "async"; img.loading = eager ? "eager" : "lazy";
+    pic.append(img);
+    carBox.append(pic);
+    pics.set(id, pic);
+    return pic;
+  };
+  const ensurePic = (id: string, eager: boolean): HTMLElement => pics.get(id) ?? makePic(id, eager);
+  ensurePic(cfg.color, true);
+  // Diğer renkler: yapılandırıcı görünüme yaklaşınca arka planda yüklenir (renk değişince bekleme olmasın).
+  new IntersectionObserver((entries, io) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    for (const c of COLORS) ensurePic(c.id, true);
+  }, { rootMargin: "800px 0px" }).observe(root);
 
   const render = (): void => {
     const d = describe(cfg);
-    svg.style.setProperty("--car-body", d.color.hex);
-    svg.style.setProperty("--aero", cfg.wheel === "20" ? "1" : "0");
-    svg.style.setProperty("--blade", cfg.wheel === "21" ? "1" : "0");
+    ensurePic(cfg.color, true);
+    for (const [id, pic] of pics) {
+      const on = id === cfg.color;
+      pic.classList.toggle("is-active", on);
+      const img = pic.querySelector("img");
+      if (img) img.alt = on ? "AURVO Halo, " + d.color.name + " renk, yandan görünüm" : "";
+      if (on) pic.removeAttribute("aria-hidden"); else pic.setAttribute("aria-hidden", "true");
+    }
     stage.style.setProperty("--car-glow", d.color.hex);
-    svg.setAttribute("aria-label", "AURVO Halo, " + d.color.name + ", " + d.wheel.name + " jant");
     nameEl.textContent = d.color.name;
     priceEl.textContent = formatTRY(computePrice(cfg));
     rangeEl.textContent = String(rangeFor(cfg)) + " km";
@@ -71,12 +106,9 @@ export function initConfigurator(motion: boolean): void {
     const t = e.target;
     if (!(t instanceof HTMLInputElement) || t.type !== "radio") return;
     const next: Config = { ...cfg, [t.name]: t.value };
-    const colorChanged = next.color !== cfg.color;
     cfg = next;
     status.textContent = "";
-    const reduce = !motion || !colorChanged || !("startViewTransition" in document);
-    if (reduce) render();
-    else document.startViewTransition(render);
+    render();
   });
 
   root.querySelector<HTMLButtonElement>("[data-save-config]")?.addEventListener("click", () => {

@@ -28,6 +28,8 @@
     "tests",
     "vite.config.ts",
     "playwright.config.ts",
-    "vitest.config.ts"
+    "vitest.config.ts",
+    "tools",
+    "scripts"
   ]
 }

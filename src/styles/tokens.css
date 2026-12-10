@@ -48,6 +48,7 @@
   --cta-btn-bg: oklch(0.2 0.02 165); --cta-btn-fg: oklch(0.97 0.01 120);
   --cta-outline: oklch(0.2 0.03 130);
   --gl-opacity: 0.85;
+  --car-shadow: oklch(0 0 0 / 0.75);
 }
 
 /* Açık tema: tonlu krem zemin, beyaz kartlar, koyu yeşil vurgu (parlak limon yalnızca koyu temada). */
@@ -72,5 +73,6 @@
   --cta-btn-bg: oklch(0.88 0.17 125); --cta-btn-fg: oklch(0.2 0.03 130);
   --cta-outline: oklch(0.97 0.008 110);
   --gl-opacity: 0.55;
+  --car-shadow: oklch(0.25 0.02 150 / 0.45);
   --card-shadow: 0 1px 2px oklch(0.3 0.02 150 / 0.1), 0 14px 32px -20px oklch(0.3 0.02 150 / 0.3);
 }

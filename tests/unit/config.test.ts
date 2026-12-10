@@ -7,27 +7,27 @@ d("config", () => {
     expect(computePrice({ ...DEFAULT_CONFIG })).toBe(BASE_PRICE + 38_000 + 180_000);
   });
   it("temel paket ek ücretsiz", () => {
-    expect(computePrice({ color: "kutup", wheel: "20", battery: "std" })).toBe(BASE_PRICE);
+    expect(computePrice({ color: "kutup", battery: "std" })).toBe(BASE_PRICE);
   });
   it("geçersiz yapılandırmada hata fırlatır", () => {
-    expect(() => computePrice({ color: "pembe", wheel: "20", battery: "std" })).toThrow(RangeError);
-    expect(() => describe({ color: "kutup", wheel: "99", battery: "std" })).toThrow(RangeError);
+    expect(() => computePrice({ color: "pembe", battery: "std" })).toThrow(RangeError);
+    expect(() => describe({ color: "pembe", battery: "yok" })).toThrow(RangeError);
   });
-  it("21 inç jant menzili düşürür", () => {
-    expect(rangeFor({ color: "kutup", wheel: "20", battery: "long" })).toBe(712);
-    expect(rangeFor({ color: "kutup", wheel: "21", battery: "long" })).toBe(691);
+  it("menzil bataryaya bağlı", () => {
+    expect(rangeFor({ color: "kutup", battery: "long" })).toBe(712);
+    expect(rangeFor({ color: "kutup", battery: "std" })).toBe(612);
   });
   it("URL gidiş-dönüş ve beyaz liste", () => {
-    const c = { color: "kizil", wheel: "21", battery: "std" };
+    const c = { color: "kizil", battery: "std" };
     expect(parseConfig("?" + serializeConfig(c))).toEqual(c);
-    expect(parseConfig("?renk=<script>&jant=20&batarya=std")).toBeNull();
+    expect(parseConfig("?renk=<script>&batarya=std")).toBeNull();
     expect(parseConfig("")).toBeNull();
   });
   it("saklanan veriyi güvenli okur", () => {
     expect(parseStoredConfig(null)).toBeNull();
     expect(parseStoredConfig("{bozuk")).toBeNull();
     expect(parseStoredConfig("42")).toBeNull();
-    expect(parseStoredConfig(JSON.stringify({ color: "okyanus", wheel: "20", battery: "long" }))).toEqual({ color: "okyanus", wheel: "20", battery: "long" });
+    expect(parseStoredConfig(JSON.stringify({ color: "okyanus", battery: "long" }))).toEqual({ color: "okyanus", battery: "long" });
   });
   it("TL biçimi", () => {
     expect(formatTRY(2_450_000).replace(/\s/g, " ")).toMatch(/2\.450\.000/);
