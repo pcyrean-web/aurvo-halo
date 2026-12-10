@@ -1,0 +1,59 @@
+/* Ham palet → anlamsal token'lar → bileşen. Hareket token'ları tek yerde. */
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --lime-300: oklch(0.9 0.19 125);
+  --lime-600: oklch(0.47 0.13 135);
+  --ink-950: oklch(0.15 0.006 150);
+  --ink-900: oklch(0.19 0.007 150);
+  --ink-800: oklch(0.24 0.008 150);
+  --ink-600: oklch(0.36 0.01 150);
+  --paper-50: oklch(0.975 0.006 100);
+  --paper-100: oklch(0.94 0.008 100);
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --radius-s: 8px; --radius-m: 14px; --radius-l: 22px; --radius-pill: 999px;
+
+  --dur-1: 120ms; --dur-2: 200ms; --dur-3: 320ms; --dur-4: 600ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem);
+  --step-3: clamp(2.2rem, 1.5rem + 3.4vw, 4.4rem);
+  --step-hero: clamp(3rem, 1rem + 9vw, 9.5rem);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--ink-950);
+  --bg-elev: var(--ink-900);
+  --bg-elev-2: var(--ink-800);
+  --fg: oklch(0.96 0.006 120);
+  --fg-muted: oklch(0.76 0.012 130);
+  --border: oklch(0.32 0.01 150);
+  --accent: var(--lime-300);
+  --accent-text: var(--lime-300);
+  --on-accent: oklch(0.2 0.03 130);
+  --hero-car: #d9ddd6;
+  --header-bg: oklch(0.15 0.006 150 / 0.72);
+  --shadow-soft: 0 30px 80px -40px oklch(0 0 0 / 0.8);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--paper-50);
+  --bg-elev: oklch(1 0 0);
+  --bg-elev-2: var(--paper-100);
+  --fg: oklch(0.2 0.01 150);
+  --fg-muted: oklch(0.42 0.012 150);
+  --border: oklch(0.86 0.01 120);
+  --accent: var(--lime-300);
+  --accent-text: var(--lime-600);
+  --on-accent: oklch(0.2 0.03 130);
+  --hero-car: #22272a;
+  --header-bg: oklch(0.975 0.006 100 / 0.78);
+  --shadow-soft: 0 30px 70px -45px oklch(0.3 0.02 150 / 0.45);
+}
