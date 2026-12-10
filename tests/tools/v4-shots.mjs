@@ -8,7 +8,7 @@ const p = await ctx.newPage();
 const errs = [];
 p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") errs.push(m.text().slice(0, 160)); });
 p.on("pageerror", (e) => errs.push("pageerror " + e.message));
-await p.goto(base, { waitUntil: "load" });
+await p.goto(base + (base.includes("?") ? "&" : "?") + "gl=force", { waitUntil: "load" });
 await p.waitForFunction(() => document.documentElement.classList.contains("is-3d") || document.documentElement.classList.contains("no-3d"), null, { timeout: 60000 });
 await p.waitForTimeout(4300); // durum etiketi 4 sn sonra kaybolur
 for (const s of secs.split(",")) {

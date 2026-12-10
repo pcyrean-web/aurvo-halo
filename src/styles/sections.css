@@ -255,8 +255,9 @@ input[type="range"] { width: 100%; margin-top: var(--s-3); accent-color: var(--a
 .frame { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--r-3); overflow: hidden; background: var(--surface-2); aspect-ratio: 3 / 2; }
 .frame-media, .frame-media picture, .frame-media img { width: 100%; height: 100%; }
 .frame img { object-fit: cover; transition: transform var(--t-slow) var(--ease-out); }
-.motion .rail-item { transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); opacity: .55; transform: scale(.96); }
-.motion .rail-item.is-in { opacity: 1; transform: none; }
+/* Yalnızca görsel solar; altyazı her zaman tam kontrastta kalır. */
+.motion .rail-item > :not(.frame-cap) { transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); opacity: .55; transform: scale(.96); }
+.motion .rail-item.is-in > :not(.frame-cap) { opacity: 1; transform: none; }
 .frame:hover img { transform: scale(1.03); }
 .frame-cap { display: flex; gap: var(--s-3); margin-top: var(--s-3); font-weight: 600; }
 .frame-cap .num { font: 500 var(--fs-mono)/1.6 var(--font-mono); color: var(--accent-text); }

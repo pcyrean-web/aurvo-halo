@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 /** Sayfayı açar; konsol hatalarını toplar. 3B sahne (is-3d) ya da yedek görünüm (no-3d) hazır olana kadar bekler. */
-async function open(page: Page, url = "/"): Promise<string[]> {
+async function open(page: Page, url = "/?gl=force"): Promise<string[]> {
   const errors: string[] = [];
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push("pageerror: " + e.message));
@@ -96,7 +96,7 @@ test("yapılandırıcı fiyatı, adresi ve kaydı günceller", async ({ page }) 
   await expect(page).toHaveURL(/jant=bronz/);
   const stored = await page.evaluate(() => localStorage.getItem("aurvo-config-v4"));
   expect(stored).toContain("kizil");
-  await page.goto("/?renk=okyanus&yuzey=mat");
+  await page.goto("/?renk=okyanus&yuzey=mat&gl=force");
   await expect(page.locator('[data-config] input[name="paint"][value="okyanus"]')).toBeChecked();
   await expect(page.locator('[data-config] input[name="finish"][value="mat"]')).toBeChecked();
 });
@@ -183,6 +183,13 @@ test("model yüklenemezse yedek görünüm ve fotoğraflar gösterilir", async (
   await expect(page.locator("html")).toHaveClass(/no-3d/);
   await expect(page.locator(".hero img").first()).toBeVisible();
   expect(errors.filter((e) => !e.includes("aurvo-halo.glb") && !e.includes("net::ERR_FAILED") && !e.includes("Failed to load resource"))).toEqual([]);
+});
+
+test("varsayılan adres: GPU'suz tarayıcıda yedek görünüm, donanımlı tarayıcıda 3B", async ({ page }) => {
+  const errors = await open(page, "/");
+  const cls = await page.locator("html").getAttribute("class");
+  expect(cls).toMatch(/is-3d|no-3d/);
+  expect(errors).toEqual([]);
 });
 
 for (const theme of ["dark", "light"] as const) {

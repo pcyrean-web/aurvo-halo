@@ -1,31 +1,35 @@
-# AURVO Halo — animasyonlu tanıtım sayfası (UI/animasyon denemesi)
+# AURVO Halo v4 — tek sahneli 3B tanıtım sayfası (UI/animasyon denemesi)
 
-AURVO **kurgusal** bir elektrikli araç markasıdır. Tüm değerler, fiyatlar ve basın alıntıları örnektir. Araç ve atölye görselleri yapay zekâ ile üretilmiş, markasız fotogerçekçi görsellerdir (gerçek bir aracı göstermez); arka plan WebGL ile çizilir. Harici varlık, font, hesap veya arka uç yoktur. Form ve kayıtlar yalnızca tarayıcıda çalışır, ağ isteği yapılmaz.
+AURVO **kurgusal** bir elektrikli araç markasıdır. Tüm değerler, fiyatlar ve basın alıntıları örnektir. Form ve kayıtlar yalnızca tarayıcıda çalışır; ağ isteği, hesap veya arka uç yoktur. Konsept ve bölüm planı: [docs/concept-v4.md](docs/concept-v4.md).
 
 ## Çalıştırma
 ```bash
 npm ci
-npm run dev        # http://127.0.0.1:5173
-npm run build && npm run preview   # http://127.0.0.1:4173
+npm run dev                      # http://127.0.0.1:5173  (lab.html: yalnızca geliştirme için çekim test aracı)
+npm run build && npm run preview # http://127.0.0.1:4173
+npx vite build --base=/aurvo-halo/ --outDir ../ev-landing-pages --emptyOutDir   # GitHub Pages önizlemesi
 ```
 
 ## Kontroller
 ```bash
 npm run lint && npm run typecheck && npm test   # ESLint (strictTypeChecked), tsc strict, Vitest + kapsam
-npm run e2e                                    # Playwright: Chrome (/usr/bin/google-chrome), Firefox, WebKit + axe
-node tests/tools/screens.mjs <çıktı-klasörü>   # ekran görüntüleri (önizleme 4173'te çalışmalı)
-node tests/tools/perf-video.mjs                # rAF FPS ölçümü + kaydırma videosu
+npm run e2e                                    # Playwright: Chrome, Firefox, WebKit + axe (WCAG 2.2 AA) + düzen/boşluk testleri
+node tests/tools/v4-shots.mjs <klasör> <url> 390x844 dark "ust,hikaye@0.5,teknik"   # bölüm ekran görüntüleri
 ```
 
-## Yapı
-- `index.html` — anlamsal işaretleme, `<picture>` (AVIF/WebP, srcset, width/height), Lucide ikon yer tutucuları, tema/hareket ön betiği.
-- `assets-src/` + `scripts/build-images.mjs` — kaynak görseller ve sharp ile AVIF/WebP/alfa kesim üretimi (`node scripts/build-images.mjs` → `public/img`; magenta arka plan chroma-key ile temizlenir, zemin gölgesi CSS ile verilir, böylece tek görsel iki temada çalışır).
-- `tools/vite-lucide.ts` — Lucide 1.89.0 (ISC) ikonlarını derleme sırasında SVG olarak gömer; çalışma zamanı ikon paketi yoktur. Jant seçeneği, fotoğrafla gösterilemediği için kaldırıldı.
-- `src/lib/` — saf, birim testli mantık (fiyat, menzil, URL/localStorage doğrulama, tema, matematik).
-- `src/modules/` — DOM modülleri: tema, gezinme, pencere, yapılandırıcı, sayaçlar, WebGL hero, hareket (GSAP+ScrollTrigger+Lenis; yalnızca `prefers-reduced-motion: no-preference` iken dinamik yüklenir).
-- `src/styles/` — token'lar (OKLCH, hareket süreleri/eğrileri), temel, bölümler.
+## Mimari
+- **Tek kalıcı Three.js sahnesi** (`src/stage/`): sayfanın arkasında tek WebGL2 canvas. Her `[data-shot]` bölümü bir "çekim"dir (`shots-def.ts`); kaydırma çekimler arasında yumuşak geçiş yapar, araç her bölümün `[data-car-slot]` alanına oturur (`src/lib/shots.ts: frameSlot/fitScale`). Talep üzerine çizim: sahne durunca döngü durur.
+- **Model:** `public/model/aurvo-halo.glb` (1,15 MB, Draco + WebP doku). Kaynak ve işleme: `scripts/build-model.mjs` (logolar/plaka temizliği, KHR varyant/iridescence/transmission kaldırma, sadeleştirme, Draco).
+- **UI modülleri** (`src/ui/`): her bölümün etkileşimi; aralarında tipli olay yolu (`src/lib/bus.ts`).
+- **Saf mantık** (`src/lib/`): fiyat/URL/kayıt doğrulama, menzil, randevu doğrulama, OKLCH kontrast — birim testli.
+- `tools/vite-lucide.ts`: Lucide ikonlarını derlemede satır içi SVG olarak gömer.
 
-## Erişilebilirlik ve hareket
-- Hareket azaltıldığında: GSAP/Lenis yüklenmez, hikâye bölümü yapışkan değil, sayaçlar son değerde, WebGL tek kare.
-- Döngüsel WebGL arka planı için duraklatma düğmesi (WCAG 2.2.2); ekran dışında/sekme gizliyken durur, yavaş cihazda çözünürlük düşer.
-- Ortam değişkeni yoktur.
+## Erişilebilirlik, hareket ve yedekler
+- `prefers-reduced-motion`: hikâye durağan bölümler + fotoğraflar, otomatik dönüş yok; araç yine sürüklenebilir/klavyeyle döndürülebilir (`role="slider"`, ← → Home End).
+- WebGL2 yoksa, Veri Tasarrufu açıksa veya model yüklenemezse `.no-3d`: sahnemizden render edilmiş poster/hikâye görselleri gösterilir.
+- Mobil GPU bütçesi: DPR üst sınırı (mobil 1,5 / masaüstü 2), yavaş karede DPR düşürme, gölge haritası yok, sabit ışık sayısı, sekme gizliyken durma.
+
+## Lisanslar ve atıf
+- 3B model: **"Car Concept"** — Eric Chadwick, Darmstadt Graphics Group GmbH (2024), Khronos glTF-Sample-Assets, **CC BY 4.0** (Unity Fan'ın CC0 modeline dayanır). Değişiklikler: logolar/plaka kaldırıldı, sıkıştırıldı, yeniden renklendirildi. https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+- Galeri görselleri yapay zekâ ile üretilmiştir (gerçek bir aracı göstermez). Poster/hikâye görselleri kendi sahnemizden render edilmiştir.
+- İkonlar: Lucide (ISC). three.js (MIT).

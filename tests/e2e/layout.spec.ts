@@ -35,7 +35,7 @@ for (const vp of viewports) {
 for (const vp of viewports) {
   test(`bölüm içi boş aralık: ${vp.name}`, async ({ page }) => {
     await page.setViewportSize({ width: vp.w, height: vp.h });
-    await page.goto("/");
+    await page.goto("/?gl=force");
     await page.waitForFunction(() => document.documentElement.classList.contains("is-3d") || document.documentElement.classList.contains("no-3d"), null, { timeout: 45_000 });
     const res = await page.evaluate(() => {
       const out: { id: string; gap: number }[] = [];

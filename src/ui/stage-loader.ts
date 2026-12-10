@@ -1,8 +1,16 @@
 import { bus } from "../lib/bus";
 import { $, motionOK } from "./dom";
 
-function webglOK(): boolean {
-  try { const c = document.createElement("canvas"); return c.getContext("webgl2") !== null; } catch { return false; }
+type GLSupport = "hw" | "software" | "none";
+/** WebGL2 desteğini ölçer. failIfMajorPerformanceCaveat, yazılımsal (GPU'suz) çizimi ayırt eder. */
+function glSupport(): GLSupport {
+  try {
+    const ctx = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+    if (ctx) { ctx.getExtension("WEBGL_lose_context")?.loseContext(); return "hw"; }
+    const soft = document.createElement("canvas").getContext("webgl2");
+    soft?.getExtension("WEBGL_lose_context")?.loseContext();
+    return soft ? "software" : "none";
+  } catch { return "none"; }
 }
 
 /** 3B sahneyi ilk boyamadan sonra boşta yükler; WebGL yoksa veya Save-Data açıksa poster görsellerde kalır. */
@@ -12,7 +20,11 @@ export function initStageLoader(): void {
   const status = $("[data-stage-status]");
   const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
   const fallback = (msg: string): void => { root.classList.add("no-3d"); if (status) status.textContent = msg; setTimeout(() => { if (status) status.textContent = ""; }, 6000); bus.emit("stage", "fallback"); };
-  if (!canvas || !webglOK()) { fallback("3B görünüm bu tarayıcıda kullanılamıyor; görseller gösteriliyor."); return; }
+  // ?gl=force: test ve ekran görüntüsü araçları için yazılımsal WebGL'de de 3B sahneyi açar.
+  const force = new URLSearchParams(location.search).get("gl") === "force";
+  const gl = glSupport();
+  if (!canvas || gl === "none") { fallback("3B görünüm bu tarayıcıda kullanılamıyor; görseller gösteriliyor."); return; }
+  if (gl === "software" && !force) { fallback("Donanım hızlandırma kapalı: pil ve akıcılık için görseller gösteriliyor."); return; }
   if (nav.connection?.saveData) { fallback("Veri tasarrufu açık: 3B model yüklenmedi."); return; }
 
   const start = (): void => {
