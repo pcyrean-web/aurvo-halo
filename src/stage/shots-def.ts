@@ -2,8 +2,8 @@ import { shot, type Shot } from "../lib/shots";
 
 /** Bölüm çekimleri. Açılar: az=0 önden, π/2 sağ yandan, π arkadan. Uzaklıklar referans masaüstü yuvası içindir. */
 export const SHOTS = {
-  hero: shot({ az: 0.78, el: 0.1, dist: 11.6, fov: 28, ty: 0.58, head: 1 }),
-  config: shot({ az: 0.85, el: 0.16, dist: 12.8, fov: 28, ty: 0.55, head: 0.4 }),
+  hero: shot({ az: 0.78, el: 0.1, dist: 12.3, fov: 28, ty: 0.58, head: 1 }),
+  config: shot({ az: 0.85, el: 0.16, dist: 13.6, fov: 28, ty: 0.55, head: 0.4 }),
   configCabin: shot({ az: 1.25, el: 0.78, dist: 7.6, fov: 30, ty: 0.55, tz: -0.1, welcome: 1, head: 0.4 }),
   configWheel: shot({ az: 1.32, el: 0.06, dist: 5.9, fov: 30, ty: 0.42, tz: 1.1, head: 0.4 }),
   hidden: shot({ az: 0.85, el: 0.16, dist: 12.7, fov: 28, ty: 0.55, vis: 0 }),
