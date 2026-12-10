@@ -40,6 +40,7 @@ export function initStageLoader(): void {
       .then((m) => m.startDirector({
         canvas, motion: motionOK(),
         modelUrl: import.meta.env.BASE_URL + "model/aurvo-halo.glb",
+        envUrl: import.meta.env.BASE_URL + "env/studio.hdr",
         onProgress: (f) => { if (status) status.textContent = "3B model yükleniyor %" + Math.round(f * 100); },
       }))
       .then(() => {

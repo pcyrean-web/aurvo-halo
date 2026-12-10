@@ -4,17 +4,22 @@ import { BASE_SHOT, damp, frameSlot, mixShots, shotDistance, smoothstep, type Sh
 import { loadCar } from "./car";
 import { SHOTS, STORY, TECH_SHOTS } from "./shots-def";
 import { Stage } from "./stage";
+import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 
 interface Section { el: HTMLElement; slot: HTMLElement | null; kind: string; orbit: boolean }
 interface Anchor { y: number; section: Section; shot: () => Shot; story?: true }
 
-export interface DirectorOptions { canvas: HTMLCanvasElement; motion: boolean; modelUrl: string; onProgress: (f: number) => void }
+export interface DirectorOptions { canvas: HTMLCanvasElement; motion: boolean; modelUrl: string; envUrl: string; onProgress: (f: number) => void }
 
 /** Kaydırmayı sahne çekimlerine çeviren yönetmen. Render yalnızca bir şey değiştiğinde çalışır. */
 export async function startDirector(o: DirectorOptions): Promise<void> {
-  const mobile = matchMedia("(max-width: 860px)").matches;
-  const stage = new Stage(o.canvas, mobile ? 1.5 : 2);
+  // DPR üst sınırı 2 (telefonlar dahil); yavaş karelerde aşağıda kademeli düşürülür.
+  const stage = new Stage(o.canvas, 2);
+  // Model ve stüdyo HDRI'si paralel yüklenir; HDRI gelmezse RoomEnvironment ile devam edilir.
+  const envP = new HDRLoader().loadAsync(o.envUrl).catch(() => null);
   const car = await loadCar(o.modelUrl, o.onProgress);
+  const env = await envP;
+  if (env) stage.setEnvironment(env);
   stage.setCar(car);
   // Shader'ları önceden derle: ilk kaydırmada takılma olmasın.
   await stage.renderer.compileAsync(stage.scene, stage.camera);

@@ -68,7 +68,7 @@
 <section class="hero" id="ust" data-shot="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow hero-eyebrow"><span class="dot" aria-hidden="true"></span>Yeni AURVO Halo · Elektrikli gran turismo</p>
+      <p class="eyebrow hero-eyebrow"><span class="dot" aria-hidden="true"></span>Yeni AURVO Halo · Elektrikli GT</p>
       <h1 id="hero-title" class="hero-title">Sessizliğin <span class="accent">yeni hızı.</span></h1>
     </div>
     <div class="hero-car car-slot" data-car-slot>
@@ -76,7 +76,7 @@
       <div class="orbit" data-orbit role="slider" tabindex="0" aria-label="Aracı döndür (ok tuşları)" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-valuetext="0 derece"></div>
     </div>
     <div class="hero-bottom">
-      <p class="hero-sub">Tek şarjla 712 km. On sekiz dakikada %10'dan %80'e. Makas kapılar, 800 V mimari ve rüzgâr tünelinde şekillenmiş bir gövde.</p>
+      <p class="hero-sub">Tek şarjla 712 km. On sekiz dakikada %10'dan %80'e. Işıkla karşılayan kabin, 800 V mimari ve rüzgâr tünelinde şekillenmiş bir gövde.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#yapilandir" data-magnetic>Halo'nu yapılandır <i data-lucide="arrow-right"></i></a>
         <a class="btn btn-ghost" href="#surus" data-magnetic>Test sürüşü ayarla</a>
@@ -114,7 +114,7 @@
           <li class="chapter" data-chapter="3">
             <p class="chapter-meta"><span>03:05 · Kapadokya</span><span>%9 · 64 km</span></p>
             <h3 class="h3">Varış</h3>
-            <p>712 kilometre sonra makas kapılar yukarı kalkar. 18 dakikalık şarj, kahvenizden kısa sürer.</p>
+            <p>712 kilometre sonra Halo sizi ışıklarıyla karşılar: LED bandı, ekranlar ve kabin sırayla uyanır. 18 dakikalık şarj, kahvenizden kısa sürer.</p>
             <picture class="chapter-still"><source type="image/avif" srcset="/img/story-4-640.avif 640w, /img/story-4-1280.avif 1280w" sizes="(max-width: 860px) 100vw, 50vw"><source type="image/webp" srcset="/img/story-4-640.webp 640w, /img/story-4-1280.webp 1280w" sizes="(max-width: 860px) 100vw, 50vw"><img src="/img/story-4-1280.webp" alt="Kuşbakışı, makas kapıları açık AURVO Halo" width="1280" height="720" loading="lazy" decoding="async"></picture>
           </li>
         </ol>
@@ -162,8 +162,8 @@
       </div>
       <div class="tab-panel" role="tabpanel" id="panel-cabin" aria-labelledby="tab-cabin" tabindex="0" hidden>
         <p class="big-stat"><span>2+0</span><small>koltuk</small></p>
-        <h3 class="h3">Makas kapılı kokpit</h3>
-        <p>Kapılar yukarı açılır, dar otoparkta bile rahat iniş. Kabinde fiziksel tuşlar ve sessizliği koruyan çift cam.</p>
+        <h3 class="h3">Işıkla karşılayan kokpit</h3>
+        <p>Yaklaştığınızda LED bandı, ekranlar ve kabin aydınlatması sırayla uyanır. Kabinde fiziksel tuşlar ve sessizliği koruyan çift cam.</p>
       </div>
     </div>
   </div>
@@ -228,55 +228,46 @@
     <div class="config-car car-slot" data-car-slot>
       <img class="config-fallback" src="/img/poster-hero-960.webp" alt="" width="1440" height="810" loading="lazy" decoding="async">
       <div class="orbit" data-orbit role="slider" tabindex="0" aria-label="Yapılandırılan aracı döndür (ok tuşları)" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-valuetext="0 derece"></div>
-      <div class="views" role="group" aria-label="Kamera">
-        <button type="button" class="chip" aria-pressed="true" data-view="ext"><i data-lucide="rotate-3d"></i>Dış</button>
-        <button type="button" class="chip" aria-pressed="false" data-view="cabin"><i data-lucide="armchair"></i>Kabin</button>
-        <button type="button" class="chip" aria-pressed="false" data-view="wheel"><i data-lucide="circle-dot"></i>Jant</button>
-      </div>
+      <p class="config-hint" aria-hidden="true"><i data-lucide="move-horizontal"></i>Sürükleyip döndürün</p>
     </div>
     <form class="config-panel" data-config aria-label="Yapılandırma seçenekleri">
-      <div class="cat-bar" role="tablist" aria-label="Seçenek grubu" data-cats>
-        <button type="button" role="tab" aria-selected="true" data-cat="0">Boya</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-cat="1">Yüzey</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-cat="2">Jant</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-cat="3">İç</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-cat="4">Batarya</button>
+      <div class="opt-tabs" role="tablist" aria-label="Seçenek grubu">
+        <button type="button" role="tab" id="ct-paint" aria-controls="cp-paint" aria-selected="true" data-tab="paint" data-view-for="ext"><i data-lucide="palette"></i><span>Boya</span></button>
+        <button type="button" role="tab" id="ct-finish" aria-controls="cp-finish" aria-selected="false" tabindex="-1" data-tab="finish" data-view-for="ext"><i data-lucide="sparkles"></i><span>Yüzey</span></button>
+        <button type="button" role="tab" id="ct-rim" aria-controls="cp-rim" aria-selected="false" tabindex="-1" data-tab="rim" data-view-for="wheel"><i data-lucide="circle-dot"></i><span>Jant</span></button>
+        <button type="button" role="tab" id="ct-interior" aria-controls="cp-interior" aria-selected="false" tabindex="-1" data-tab="interior" data-view-for="cabin"><i data-lucide="armchair"></i><span>Kabin</span></button>
+        <button type="button" role="tab" id="ct-battery" aria-controls="cp-battery" aria-selected="false" tabindex="-1" data-tab="battery" data-view-for="ext"><i data-lucide="battery-charging"></i><span>Batarya</span></button>
       </div>
-      <fieldset><legend>Boya <span class="legend-val" data-val="paint"></span></legend>
-        <div class="swatches">
-          <label class="swatch"><input type="radio" name="paint" value="iyon" checked><span class="swatch-dot" style="--c:#9bc23a" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">İyon Yeşili</span><span class="swatch-price">+42.000 ₺</span></span></label>
-          <label class="swatch"><input type="radio" name="paint" value="kutup"><span class="swatch-dot" style="--c:#e7e6e1" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Kutup Beyazı</span><span class="swatch-price">Dahil</span></span></label>
-          <label class="swatch"><input type="radio" name="paint" value="obsidyen"><span class="swatch-dot" style="--c:#1d1f22" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Obsidyen</span><span class="swatch-price">Dahil</span></span></label>
-          <label class="swatch"><input type="radio" name="paint" value="kizil"><span class="swatch-dot" style="--c:#a3271c" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Kızıl Lav</span><span class="swatch-price">+42.000 ₺</span></span></label>
-          <label class="swatch"><input type="radio" name="paint" value="okyanus"><span class="swatch-dot" style="--c:#1c4f66" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Derin Okyanus</span><span class="swatch-price">+42.000 ₺</span></span></label>
-        </div>
+      <fieldset class="opt-panel" role="tabpanel" id="cp-paint" aria-labelledby="ct-paint"><legend class="sr-only">Boya</legend>
+        <div class="dots"><label class="dot-opt"><input type="radio" name="paint" value="okyanus" checked><span class="sw-dot" style="--c:#1c4f66" aria-hidden="true"></span><span class="sr-only">Derin Okyanus, +42.000 ₺</span></label><label class="dot-opt"><input type="radio" name="paint" value="iyon"><span class="sw-dot" style="--c:#5d7f24" aria-hidden="true"></span><span class="sr-only">İyon Yeşili, +42.000 ₺</span></label><label class="dot-opt"><input type="radio" name="paint" value="kizil"><span class="sw-dot" style="--c:#a3271c" aria-hidden="true"></span><span class="sr-only">Kızıl Lav, +42.000 ₺</span></label><label class="dot-opt"><input type="radio" name="paint" value="kutup"><span class="sw-dot" style="--c:#e7e6e1" aria-hidden="true"></span><span class="sr-only">Kutup Beyazı, dahil</span></label><label class="dot-opt"><input type="radio" name="paint" value="obsidyen"><span class="sw-dot" style="--c:#1d1f22" aria-hidden="true"></span><span class="sr-only">Obsidyen, dahil</span></label></div>
+        <p class="opt-current"><strong data-val="paint"></strong><span data-val-price="paint"></span></p>
       </fieldset>
-      <fieldset class="seg"><legend>Yüzey</legend>
-        <label><input type="radio" name="finish" value="parlak" checked><span>Parlak</span></label>
+      <fieldset class="opt-panel seg" role="tabpanel" id="cp-finish" aria-labelledby="ct-finish" hidden><legend class="sr-only">Yüzey</legend>
+        <label><input type="radio" name="finish" value="parlak" checked><span>Parlak <small>Dahil</small></span></label>
         <label><input type="radio" name="finish" value="saten"><span>Saten <small>+28.000 ₺</small></span></label>
         <label><input type="radio" name="finish" value="mat"><span>Mat <small>+64.000 ₺</small></span></label>
       </fieldset>
-      <fieldset><legend>Jant <span class="legend-val" data-val="rim"></span></legend>
-        <div class="swatches">
-          <label class="swatch"><input type="radio" name="rim" value="grafit" checked><span class="swatch-dot" style="--c:#3a3d42" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Grafit</span><span class="swatch-price">Dahil</span></span></label>
-          <label class="swatch"><input type="radio" name="rim" value="krom"><span class="swatch-dot" style="--c:#d6d8db" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Parlak alaşım</span><span class="swatch-price">+18.000 ₺</span></span></label>
-          <label class="swatch"><input type="radio" name="rim" value="bronz"><span class="swatch-dot" style="--c:#9a7448" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Bronz</span><span class="swatch-price">+24.000 ₺</span></span></label>
-        </div>
+      <fieldset class="opt-panel" role="tabpanel" id="cp-rim" aria-labelledby="ct-rim" hidden><legend class="sr-only">Jant</legend>
+        <div class="dots"><label class="dot-opt"><input type="radio" name="rim" value="grafit" checked><span class="sw-dot" style="--c:#3a3d42" aria-hidden="true"></span><span class="sr-only">Grafit, dahil</span></label><label class="dot-opt"><input type="radio" name="rim" value="krom"><span class="sw-dot" style="--c:#d6d8db" aria-hidden="true"></span><span class="sr-only">Parlak alaşım, +18.000 ₺</span></label><label class="dot-opt"><input type="radio" name="rim" value="bronz"><span class="sw-dot" style="--c:#9a7448" aria-hidden="true"></span><span class="sr-only">Bronz, +24.000 ₺</span></label></div>
+        <p class="opt-current"><strong data-val="rim"></strong><span data-val-price="rim"></span></p>
       </fieldset>
-      <fieldset><legend>İç döşeme <span class="legend-val" data-val="interior"></span></legend>
-        <div class="swatches">
-          <label class="swatch"><input type="radio" name="interior" value="karmin" checked><span class="swatch-dot" style="--c:#7c1d18" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Karmin deri</span><span class="swatch-price">Dahil</span></span></label>
-          <label class="swatch"><input type="radio" name="interior" value="kum"><span class="swatch-dot" style="--c:#c8b293" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Kum rengi deri</span><span class="swatch-price">+22.000 ₺</span></span></label>
-          <label class="swatch"><input type="radio" name="interior" value="gece"><span class="swatch-dot" style="--c:#1e2a3c" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Gece mavisi</span><span class="swatch-price">+22.000 ₺</span></span></label>
-        </div>
+      <fieldset class="opt-panel" role="tabpanel" id="cp-interior" aria-labelledby="ct-interior" hidden><legend class="sr-only">İç döşeme</legend>
+        <div class="dots"><label class="dot-opt"><input type="radio" name="interior" value="karmin" checked><span class="sw-dot" style="--c:#7c1d18" aria-hidden="true"></span><span class="sr-only">Karmin deri, dahil</span></label><label class="dot-opt"><input type="radio" name="interior" value="kum"><span class="sw-dot" style="--c:#c8b293" aria-hidden="true"></span><span class="sr-only">Kum rengi deri, +22.000 ₺</span></label><label class="dot-opt"><input type="radio" name="interior" value="gece"><span class="sw-dot" style="--c:#1e2a3c" aria-hidden="true"></span><span class="sr-only">Gece mavisi, +22.000 ₺</span></label></div>
+        <p class="opt-current"><strong data-val="interior"></strong><span data-val-price="interior"></span></p>
       </fieldset>
-      <fieldset class="seg"><legend>Batarya</legend>
-        <label><input type="radio" name="battery" value="std"><span>82 kWh · 612 km</span></label>
+      <fieldset class="opt-panel seg" role="tabpanel" id="cp-battery" aria-labelledby="ct-battery" hidden><legend class="sr-only">Batarya</legend>
+        <label><input type="radio" name="battery" value="std"><span>82 kWh · 612 km <small>Dahil</small></span></label>
         <label><input type="radio" name="battery" value="long" checked><span>104 kWh · 712 km <small>+180.000 ₺</small></span></label>
       </fieldset>
       <div class="summary">
-        <p class="summary-label">Anahtar teslim (örnek fiyat)</p>
-        <p class="price" data-price aria-live="polite">—</p>
+        <div class="summary-top">
+          <p class="summary-label">Anahtar teslim <span>(örnek fiyat)</span></p>
+          <p class="price" data-price aria-live="polite">—</p>
+        </div>
         <p class="summary-sub" data-summary></p>
         <div class="summary-actions">
-          <button type="button" class="btn btn-ghost" data-share><i data-lucide="link"></i>Bağlantıyı kopyala</button>
           <a class="btn btn-primary" href="#surus">Bu araçla test sürüşü</a>
+          <button type="button" class="btn btn-ghost" data-share><i data-lucide="link"></i>Bağlantıyı kopyala</button>
         </div>
         <p class="note" role="status" data-share-status></p>
       </div>
@@ -319,7 +310,7 @@
     </header>
     <div class="deck" data-deck role="group" aria-roledescription="alıntı destesi" aria-label="Basın alıntıları">
       <figure class="quote" data-card><blockquote><p>"Halo'nun en etkileyici yanı hızı değil; 180 km/sa'te bile kabinde fısıltıyla konuşabilmeniz."</p></blockquote><figcaption><strong>Otoyol Dergisi</strong><span>Kasım 2026 · 5/5</span></figcaption></figure>
-      <figure class="quote" data-card><blockquote><p>"Makas kapılar şov için değil: dar bir İstanbul otoparkında inip binmenin en zarif yolu."</p></blockquote><figcaption><strong>Şehir &amp; Motor</strong><span>Ekim 2026 · 4,5/5</span></figcaption></figure>
+      <figure class="quote" data-card><blockquote><p>"Yaklaşınca ışıklarla uyanan kabin, gece sürüşünü küçük bir ritüele çeviriyor."</p></blockquote><figcaption><strong>Şehir &amp; Motor</strong><span>Ekim 2026 · 4,5/5</span></figcaption></figure>
       <figure class="quote" data-card><blockquote><p>"İstanbul–Ankara arasını tek şarjla, klimayla ve %31 batarya kalarak bitirdik."</p></blockquote><figcaption><strong>EV Test Masası</strong><span>Eylül 2026 · ölçüm</span></figcaption></figure>
       <figure class="quote" data-card><blockquote><p>"Yapılandırıcıdan seçtiğiniz bronz jant, gerçekte de aynı sıcaklıkta parlıyor."</p></blockquote><figcaption><strong>Tasarım Gündemi</strong><span>Ağustos 2026</span></figcaption></figure>
     </div>
@@ -374,7 +365,7 @@
     <nav class="footer-nav" aria-label="Alt menü">
       <a href="#hikaye">Hikâye</a><a href="#teknik">Teknik</a><a href="#menzil">Menzil</a><a href="#yapilandir">Yapılandır</a><a href="#galeri">Galeri</a><a href="#surus">Test sürüşü</a>
     </nav>
-    <p class="credit">3B model: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" rel="noopener">"Car Concept"</a> — Eric Chadwick, Darmstadt Graphics Group GmbH, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>; logolar kaldırıldı, sıkıştırıldı ve yeniden renklendirildi. Galeri görselleri yapay zekâ ile üretilmiştir. İkonlar: Lucide (ISC).</p>
+    <p class="credit">3B model: <a href="https://vinish.dev/free-3d-models/realistic-cars" rel="noopener">"Electric Fastback"</a> — vinish.dev, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>; plaka, sıkıştırma ve renkler değiştirildi. Stüdyo ışığı: <a href="https://polyhaven.com/a/studio_small_09" rel="noopener">Poly Haven</a> (CC0). Galeri görselleri yapay zekâ ile üretilmiştir. İkonlar: Lucide (ISC).</p>
   </div>
 </footer>
 <script type="module" src="/src/main.ts"></script>

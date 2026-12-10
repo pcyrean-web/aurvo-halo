@@ -1,45 +1,47 @@
-// Lisanslı kaynak modeli (Khronos CarConcept, CC-BY 4.0) web için hazırlar:
-// logo dokularını kaldırır, pahalı uzantıları sadeleştirir, dokuları WebP'ye, geometriyi Draco'ya sıkıştırır.
+// Lisanslı kaynak modeli web için hazırlar.
+// Kaynak: "Electric Fastback" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0.
+// Değişiklikler: plaka AURVO plakasıyla değiştirildi, Meshopt → Draco, dokular WebP (en fazla 1024 px).
+// Kullanım: node scripts/build-model.mjs <kaynak.glb> public/model/aurvo-halo.glb
 import { NodeIO } from "@gltf-transform/core";
 import { ALL_EXTENSIONS, KHRDracoMeshCompression } from "@gltf-transform/extensions";
-import { dedup, prune, weld, simplify, textureCompress, resample } from "@gltf-transform/functions";
-import { MeshoptSimplifier } from "meshoptimizer";
+import { dedup, prune, textureCompress } from "@gltf-transform/functions";
+import { MeshoptDecoder } from "meshoptimizer";
 import draco3d from "draco3dgltf";
 import sharp from "sharp";
 import fs from "node:fs";
 
 const [src, out] = process.argv.slice(2);
+await MeshoptDecoder.ready;
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
+  "meshopt.decoder": MeshoptDecoder,
   "draco3d.decoder": await draco3d.createDecoderModule(),
   "draco3d.encoder": await draco3d.createEncoderModule(),
 });
 const doc = await io.read(src);
 const root = doc.getRoot();
-
-// 1) Malzeme varyantları ve iridescence: yapılandırıcı boyayı çalışma zamanında değiştirir.
 for (const ext of root.listExtensionsUsed()) {
-  if (["KHR_materials_variants", "KHR_materials_iridescence", "KHR_materials_transmission"].includes(ext.extensionName)) ext.dispose();
+  if (["EXT_meshopt_compression", "KHR_mesh_quantization"].includes(ext.extensionName)) ext.dispose();
 }
 
-// 2) Logolar: plaka, jant/fren/ayna/emblem emisyonu ve lastik yanağı dokusu.
-const plateSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="128"><rect width="512" height="128" fill="#f2f2ee"/><rect x="6" y="6" width="500" height="116" rx="10" fill="none" stroke="#1b1f1d" stroke-width="6"/><text x="256" y="88" font-family="DejaVu Sans Mono, monospace" font-size="64" font-weight="700" letter-spacing="10" text-anchor="middle" fill="#1b1f1d">34 AVR 26</text></svg>';
-const plate = await sharp(Buffer.from(plateSvg)).png().toBuffer();
+// Plaka: kaynak plaka dokusu yerine kurgusal AURVO plakası (aynı en-boy oranında).
 for (const m of root.listMaterials()) {
-  const name = m.getName();
-  const em = m.getEmissiveTexture();
-  if (em && em.getSize()?.[1] === 128 && em.getSize()?.[0] === 512 && name !== "License") { m.setEmissiveTexture(null); m.setEmissiveFactor([0, 0, 0]); }
-  if (name === "License") { m.getBaseColorTexture()?.setImage(plate); m.setEmissiveTexture(null); m.setEmissiveFactor([0, 0, 0]); }
-  if (name === "Tireside") { m.setBaseColorTexture(null); m.setBaseColorFactor([0.012, 0.012, 0.012, 1]); }
-  if (name === "Glass") { m.setAlphaMode("BLEND"); m.setBaseColorFactor([0.015, 0.02, 0.025, 0.55]); m.setRoughnessFactor(0.04); m.setMetallicFactor(0.2); m.setDoubleSided(false); }
+  if (!/^Plate/.test(m.getName())) continue;
+  const tex = m.getBaseColorTexture();
+  // Kaynak doku 2×8 plakalık bir atlas; her hücre aynı kurgusal plakayla doldurulur.
+  const [w, h] = tex?.getSize() ?? [512, 512];
+  const cw = w / 2, ch = h / 8;
+  let cells = "";
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 2; c++) {
+    const x = c * cw, y = r * ch;
+    cells += '<rect x="' + (x + 4) + '" y="' + (y + 4) + '" width="' + (cw - 8) + '" height="' + (ch - 8) + '" rx="7" fill="#f1f2ee" stroke="#1b1f1d" stroke-width="3"/>' +
+      '<text x="' + (x + cw / 2) + '" y="' + (y + ch * 0.72) + '" font-family="DejaVu Sans, sans-serif" font-size="' + ch * 0.56 + '" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#1b1f1d">34 AVR 26</text>';
+  }
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><rect width="100%" height="100%" fill="#d9dbd6"/>' + cells + "</svg>";
+  if (tex) tex.setImage(await sharp(Buffer.from(svg)).png().toBuffer()).setMimeType("image/png");
 }
+root.getAsset().copyright = '"Electric Fastback" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0 — modified for AURVO Halo (plate, compression)';
 
-// 3) Dokular: AO 1024 px, hepsi WebP (en fazla 1024 px).
-await doc.transform(
-  dedup(), weld(),
-  simplify({ simplifier: MeshoptSimplifier, ratio: 0.55, error: 0.0004 }),
-  resample(), prune(),
-  textureCompress({ encoder: sharp, targetFormat: "webp", quality: 82, resize: [1024, 1024] }),
-);
-doc.createExtension(KHRDracoMeshCompression).setRequired(true).setEncoderOptions({ method: KHRDracoMeshCompression.EncoderMethod.EDGEBREAKER, encodeSpeed: 5, decodeSpeed: 5 });
+await doc.transform(dedup(), prune(), textureCompress({ encoder: sharp, targetFormat: "webp", quality: 85, resize: [1024, 1024] }));
+doc.createExtension(KHRDracoMeshCompression).setRequired(true).setEncoderOptions({ method: KHRDracoMeshCompression.EncoderMethod.EDGEBREAKER, encodeSpeed: 5, decodeSpeed: 5, quantizationBits: { POSITION: 14, NORMAL: 10, TEXCOORD: 12, COLOR: 8, GENERIC: 12 } });
 await io.write(out, doc);
 console.log("yazıldı", out, (fs.statSync(out).size / 1024 / 1024).toFixed(2) + " MB");

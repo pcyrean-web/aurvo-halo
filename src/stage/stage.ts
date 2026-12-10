@@ -1,8 +1,12 @@
 import {
-  CanvasTexture, Color, DirectionalLight, Fog, Mesh, MeshBasicMaterial, MeshStandardMaterial, NeutralToneMapping, PerspectiveCamera,
-  PlaneGeometry, PMREMGenerator, RepeatWrapping, Scene, SpotLight, SRGBColorSpace, Vector3, WebGLRenderer,
+  CanvasTexture, Color, DirectionalLight, EquirectangularReflectionMapping, Fog, Mesh, MeshBasicMaterial, MeshStandardMaterial, NeutralToneMapping,
+  OrthographicCamera, PerspectiveCamera, PlaneGeometry, PMREMGenerator, RepeatWrapping, Scene, ShaderMaterial, SpotLight, SRGBColorSpace,
+  Vector3, WebGLRenderTarget, WebGLRenderer, type Texture,
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
+import { HorizontalBlurShader } from "three/addons/shaders/HorizontalBlurShader.js";
+import { VerticalBlurShader } from "three/addons/shaders/VerticalBlurShader.js";
 import type { Shot } from "../lib/shots";
 import type { Car } from "./car";
 
@@ -16,7 +20,8 @@ export class Stage {
   car: Car | null = null;
   private readonly key = new DirectionalLight("#ffffff", 1.6);
   private readonly beams: SpotLight[] = [];
-  private readonly shadow: Mesh<PlaneGeometry, MeshBasicMaterial>;
+  private shadow: Mesh<PlaneGeometry, MeshBasicMaterial> | null = null;
+  private shadowRT: WebGLRenderTarget | null = null;
   private readonly road: Mesh<PlaneGeometry, MeshStandardMaterial>;
   private readonly fog: Fog;
   private dark = true;
@@ -26,16 +31,19 @@ export class Stage {
   width = 1; height = 1;
 
   constructor(readonly canvas: HTMLCanvasElement, maxDpr: number) {
-    this.renderer = new WebGLRenderer({ canvas, antialias: window.devicePixelRatio < 2, alpha: true, powerPreference: "high-performance" });
+    // MSAA her zaman açık (yüksek DPR'li telefonlarda da): v4'te DPR ≥ 2'de kapalıydı → tırtıklı siluet.
+    this.renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxDpr));
     this.renderer.toneMapping = NeutralToneMapping;
     this.renderer.toneMappingExposure = 1;
     this.renderer.outputColorSpace = SRGBColorSpace;
     this.renderer.setClearColor(0x000000, 0);
 
+    // Geçici ortam: stüdyo HDRI gelene kadar RoomEnvironment.
     const pmrem = new PMREMGenerator(this.renderer);
     this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     pmrem.dispose();
+    this.scene.environmentRotation.y = 2.4;
 
     this.key.position.set(-4, 8, 5);
     this.scene.add(this.key);
@@ -47,11 +55,6 @@ export class Stage {
       this.beams.push(s);
     }
 
-    this.shadow = new Mesh(new PlaneGeometry(6.2, 6.2), new MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false, toneMapped: false, color: "#000000" }));
-    this.shadow.rotation.x = -Math.PI / 2;
-    this.shadow.position.y = 0.004;
-    this.shadow.renderOrder = 1;
-    this.scene.add(this.shadow);
 
     const roadTex = roadTexture();
     roadTex.wrapS = roadTex.wrapT = RepeatWrapping;
@@ -65,7 +68,71 @@ export class Stage {
     this.scene.fog = this.fog;
   }
 
-  setCar(car: Car): void { this.car = car; this.scene.add(car.root); }
+  setCar(car: Car): void {
+    this.car = car;
+    this.scene.add(car.root);
+    this.bakeContactShadow(car);
+  }
+
+  /** Stüdyo HDRI'sini (eşdikdörtgen) PMREM ortamına çevirir. */
+  setEnvironment(hdr: Texture): void {
+    hdr.mapping = EquirectangularReflectionMapping;
+    const pmrem = new PMREMGenerator(this.renderer);
+    const prev = this.scene.environment;
+    this.scene.environment = pmrem.fromEquirectangular(hdr).texture;
+    prev?.dispose(); hdr.dispose(); pmrem.dispose();
+  }
+
+  /**
+   * Temas gölgesi: araç alttan ortografik kamerayla bir kez derinlik olarak çizilir, iki geçişte bulanıklaştırılır.
+   * Araç gövdesi değişmediği için (kapı yok) tek seferlik hesap yeterlidir; düzlem araca bağlıdır.
+   */
+  private bakeContactShadow(car: Car): void {
+    const W = car.width + 1.1, L = car.length + 1.2, H = 1.6, RES = 512;
+    const rt = new WebGLRenderTarget(RES, RES), blur = new WebGLRenderTarget(RES, RES);
+    rt.texture.generateMipmaps = blur.texture.generateMipmaps = false;
+    const cam = new OrthographicCamera(-W / 2, W / 2, L / 2, -L / 2, 0, H);
+    cam.rotation.x = Math.PI / 2; // aşağıdan yukarı bakar
+    cam.position.set(0, 0, 0);
+    const depth = new ShaderMaterial({
+      vertexShader: "void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+      fragmentShader: "void main(){ float a = pow(1.0 - gl_FragCoord.z, 2.2) * 1.15; gl_FragColor = vec4(0.0, 0.0, 0.0, clamp(a, 0.0, 1.0)); }",
+      transparent: false,
+    });
+    const r = this.renderer;
+    const tmp = new Scene();
+    const parent = car.root.parent;
+    tmp.add(car.root);
+    const prevPos = car.root.position.clone(), prevRot = car.root.rotation.y;
+    car.root.position.set(0, 0, 0); car.root.rotation.y = 0;
+    tmp.overrideMaterial = depth;
+    const prevClear = r.getClearAlpha();
+    r.setClearColor(0x000000, 0);
+    r.setRenderTarget(rt); r.clear(); r.render(tmp, cam);
+    const hm = new ShaderMaterial(HorizontalBlurShader), vm = new ShaderMaterial(VerticalBlurShader);
+    const h = new FullScreenQuad(hm), v = new FullScreenQuad(vm);
+    for (let i = 0; i < 3; i++) {
+      const amt = (i + 1) * 1.6;
+      setU(hm, "tDiffuse", rt.texture); setU(hm, "h", amt / RES);
+      r.setRenderTarget(blur); h.render(r);
+      setU(vm, "tDiffuse", blur.texture); setU(vm, "v", amt / RES);
+      r.setRenderTarget(rt); v.render(r);
+    }
+    r.setRenderTarget(null);
+    r.setClearColor(0x000000, prevClear);
+    h.dispose(); v.dispose(); hm.dispose(); vm.dispose(); depth.dispose(); blur.dispose();
+    tmp.overrideMaterial = null;
+    car.root.position.copy(prevPos); car.root.rotation.y = prevRot;
+    (parent ?? this.scene).add(car.root);
+
+    const plane = new Mesh(new PlaneGeometry(W, L), new MeshBasicMaterial({ map: rt.texture, transparent: true, depthWrite: false, toneMapped: false, opacity: 1 }));
+    plane.rotation.x = -Math.PI / 2;
+    plane.scale.y = -1; // alttan bakış ayna görüntüsü verir
+    plane.position.y = 0.003;
+    plane.renderOrder = 1;
+    car.anchor.add(plane);
+    this.shadow = plane; this.shadowRT = rt;
+  }
 
   setTheme(t: StageTheme): void { this.dark = t.dark; this.bg.set(t.bg); this.nightColor.set(t.dark ? "#06090e" : "#1b2230"); this.fog.color.copy(this.bg); }
 
@@ -83,24 +150,22 @@ export class Stage {
     const c = this.car;
     const night = s.night;
     this.fog.color.lerpColors(this.bg, this.nightColor, night * 0.9);
-    this.scene.environmentIntensity = (this.dark ? 0.85 : 1.15) * (1 - night * 0.8);
-    this.key.intensity = (this.dark ? 1.2 : 1.8) * (1 - night * 0.85);
+    this.scene.environmentIntensity = (this.dark ? 0.95 : 1.15) * (1 - night * 0.82);
+    this.key.intensity = (this.dark ? 0.9 : 1.2) * (1 - night * 0.85);
     this.key.position.set(-4 + pointer.x * 6, 8 - pointer.y * 2, 5);
     const head = Math.min(1, s.head + flash);
     for (const b of this.beams) b.intensity = head * (8 + night * 30);
-    this.shadow.material.opacity = this.dark ? 0.9 : 0.62;
+    if (this.shadow) this.shadow.material.opacity = this.dark ? 0.95 : 0.7;
     this.road.material.opacity = s.road;
     this.road.visible = s.road > 0.001;
     this.road.material.map?.offset.set(0, -s.odo / 32);
     if (c) {
       c.root.position.set(s.carX, 0, s.carZ);
       c.root.rotation.y = s.carYaw + yawOffset;
-      c.setDoor(s.door);
+      c.setWelcome(s.welcome);
       c.setLights(head, Math.max(head * 0.6, night));
       c.setWheelAngle(s.odo / 0.36);
     }
-    this.shadow.position.set(s.carX, 0.004, s.carZ);
-    this.shadow.rotation.z = s.carYaw + yawOffset;
     for (const b of this.beams) { b.position.z = s.carZ + 2.2; b.target.position.z = s.carZ + 12; }
 
     this.target.set(s.tx, s.ty, s.tz);
@@ -122,26 +187,7 @@ export class Stage {
 
   render(): void { this.renderer.render(this.scene, this.camera); }
 
-  dispose(): void { this.car?.dispose(); this.renderer.dispose(); }
-}
-
-function shadowTexture(): CanvasTexture {
-  const c = document.createElement("canvas");
-  c.width = c.height = 256;
-  const g = c.getContext("2d");
-  if (g) {
-    g.translate(128, 128);
-    g.scale(0.62, 1);
-    const r = g.createRadialGradient(0, 0, 8, 0, 0, 120);
-    r.addColorStop(0, "rgba(0,0,0,1)");
-    r.addColorStop(0.5, "rgba(0,0,0,0.8)");
-    r.addColorStop(1, "rgba(0,0,0,0)");
-    g.fillStyle = r;
-    g.beginPath(); g.arc(0, 0, 128, 0, Math.PI * 2); g.fill();
-  }
-  const t = new CanvasTexture(c);
-  t.colorSpace = SRGBColorSpace;
-  return t;
+  dispose(): void { this.car?.dispose(); this.shadowRT?.dispose(); this.renderer.dispose(); }
 }
 
 function roadTexture(): CanvasTexture {
@@ -165,4 +211,9 @@ function roadTexture(): CanvasTexture {
   const t = new CanvasTexture(c);
   t.colorSpace = SRGBColorSpace;
   return t;
+}
+
+function setU(m: ShaderMaterial, name: string, value: unknown): void {
+  const u = m.uniforms[name];
+  if (u) u.value = value;
 }

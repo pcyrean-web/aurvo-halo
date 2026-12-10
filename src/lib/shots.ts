@@ -11,15 +11,15 @@ export interface Shot {
   carX: number; carZ: number; carYaw: number;
   /** Kat edilen yol (m): tekerlek dönüşü ve yol dokusu kaydırması. */
   odo: number;
-  /** 0..1 durumları: kapı, farlar, yol, gece, sahne görünürlüğü. */
-  door: number; head: number; road: number; night: number; vis: number;
+  /** 0..1 durumları: karşılama ışığı, farlar, yol, gece, sahne görünürlüğü. */
+  welcome: number; head: number; road: number; night: number; vis: number;
   /** Ekran-uzayı kaydırma (görüntü genişliği/yüksekliği oranı): metin için yer açar. */
   ox: number; oy: number;
 }
 
-export const SHOT_KEYS = ["az", "el", "dist", "fov", "tx", "ty", "tz", "carX", "carZ", "carYaw", "odo", "door", "head", "road", "night", "vis", "ox", "oy"] as const satisfies readonly (keyof Shot)[];
+export const SHOT_KEYS = ["az", "el", "dist", "fov", "tx", "ty", "tz", "carX", "carZ", "carYaw", "odo", "welcome", "head", "road", "night", "vis", "ox", "oy"] as const satisfies readonly (keyof Shot)[];
 
-export const BASE_SHOT: Shot = { az: 0.6, el: 0.12, dist: 7.2, fov: 30, tx: 0, ty: 0.55, tz: 0.2, carX: 0, carZ: 0, carYaw: 0, odo: 0, door: 0, head: 0, road: 0, night: 0, vis: 1, ox: 0, oy: 0 };
+export const BASE_SHOT: Shot = { az: 0.6, el: 0.12, dist: 7.2, fov: 30, tx: 0, ty: 0.55, tz: 0.2, carX: 0, carZ: 0, carYaw: 0, odo: 0, welcome: 0, head: 0, road: 0, night: 0, vis: 1, ox: 0, oy: 0 };
 
 export const shot = (p: Partial<Shot>): Shot => ({ ...BASE_SHOT, ...p });
 

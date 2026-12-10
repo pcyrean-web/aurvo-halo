@@ -27,9 +27,10 @@ node tests/tools/v4-shots.mjs <klasör> <url> 390x844 dark "ust,hikaye@0.5,tekni
 ## Erişilebilirlik, hareket ve yedekler
 - `prefers-reduced-motion`: hikâye durağan bölümler + fotoğraflar, otomatik dönüş yok; araç yine sürüklenebilir/klavyeyle döndürülebilir (`role="slider"`, ← → Home End).
 - WebGL2 yoksa, Veri Tasarrufu açıksa veya model yüklenemezse `.no-3d`: sahnemizden render edilmiş poster/hikâye görselleri gösterilir.
-- Mobil GPU bütçesi: DPR üst sınırı (mobil 1,5 / masaüstü 2), yavaş karede DPR düşürme, gölge haritası yok, sabit ışık sayısı, sekme gizliyken durma.
+- Mobil GPU bütçesi: DPR üst sınırı 2 (tüm cihazlarda MSAA açık), yavaş karede uyarlanabilir DPR düşürme, yavaş karede DPR düşürme, gölge haritası yok, sabit ışık sayısı, sekme gizliyken durma.
 
 ## Lisanslar ve atıf
-- 3B model: **"Car Concept"** — Eric Chadwick, Darmstadt Graphics Group GmbH (2024), Khronos glTF-Sample-Assets, **CC BY 4.0** (Unity Fan'ın CC0 modeline dayanır). Değişiklikler: logolar/plaka kaldırıldı, sıkıştırıldı, yeniden renklendirildi. https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+- 3B model: **"Electric Fastback"** — vinish.dev, **CC BY 4.0** (https://vinish.dev/free-3d-models/realistic-cars; lisans bölümü: "released under Creative Commons Attribution 4.0 … If you change a model, say so"). Değişiklikler: plaka dokusu "34 AVR 26" ile değiştirildi, Draco + WebP ile sıkıştırıldı (3,64 MB → 0,74 MB), boya/jant/döşeme yeniden renklendirildi.
+- Stüdyo ortam ışığı (HDRI): **"Studio Small 09"** — Sergej Majboroda, Poly Haven, **CC0** (https://polyhaven.com/a/studio_small_09, https://polyhaven.com/license). 1k .hdr, 1,58 MB.
 - Galeri görselleri yapay zekâ ile üretilmiştir (gerçek bir aracı göstermez). Poster/hikâye görselleri kendi sahnemizden render edilmiştir.
 - İkonlar: Lucide (ISC). three.js (MIT).

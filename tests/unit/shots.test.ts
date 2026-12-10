@@ -3,7 +3,7 @@ import { BASE_SHOT, damp, fitScale, frameSlot, mixShots, sectionAnchors, shot, s
 import { STORY, TECH_SHOTS, SHOTS } from "../../src/stage/shots-def";
 
 describe("shots", () => {
-  const a = shot({ az: 0, dist: 5, door: 0 }), b = shot({ az: 1, dist: 9, door: 1 });
+  const a = shot({ az: 0, dist: 5, welcome: 0 }), b = shot({ az: 1, dist: 9, welcome: 1 });
   it("karıştırma uç değerleri ve orta nokta", () => {
     expect(mixShots(a, b, 0)).toEqual(a);
     expect(mixShots(a, b, 1)).toEqual(b);
@@ -40,11 +40,11 @@ describe("shots", () => {
     expect(s?.y).toBe(1000 - 315);
     expect((e?.y ?? 0) - (s?.y ?? 0)).toBeGreaterThanOrEqual(1);
   });
-  it("hikâye çekimleri sıralı ve uçları kapsıyor; kapılar varışta açık", () => {
+  it("hikâye çekimleri sıralı ve uçları kapsıyor; varışta karşılama ışığı yanıyor", () => {
     const fs = STORY.map(([f]) => f);
     expect(fs[0]).toBe(0); expect(fs[fs.length - 1]).toBe(1);
     expect([...fs].sort((x, y) => x - y)).toEqual(fs);
-    expect(STORY[STORY.length - 1]?.[1].door).toBe(1);
+    expect(STORY[STORY.length - 1]?.[1].welcome).toBe(1);
     expect(Object.keys(TECH_SHOTS)).toEqual(["aero", "light", "chassis", "cabin"]);
     expect(SHOTS.hidden.vis).toBe(0);
   });

@@ -9,14 +9,14 @@ export interface BatteryOption extends Option { readonly rangeKm: number; readon
 export const BASE_PRICE = 2_450_000;
 
 export const PAINTS: readonly PaintOption[] = [
-  { id: "iyon", name: "İyon Yeşili", hex: "#9bc23a", rgb: [0.28, 0.5, 0.035], price: 42_000 },
+  { id: "iyon", name: "İyon Yeşili", hex: "#5d7f24", rgb: [0.11, 0.21, 0.018], price: 42_000 },
   { id: "kutup", name: "Kutup Beyazı", hex: "#e7e6e1", rgb: [0.78, 0.78, 0.75], price: 0 },
   { id: "obsidyen", name: "Obsidyen", hex: "#1d1f22", rgb: [0.012, 0.013, 0.016], price: 0 },
   { id: "kizil", name: "Kızıl Lav", hex: "#a3271c", rgb: [0.42, 0.025, 0.012], price: 42_000 },
   { id: "okyanus", name: "Derin Okyanus", hex: "#1c4f66", rgb: [0.012, 0.075, 0.13], price: 42_000 },
 ];
 export const FINISHES: readonly FinishOption[] = [
-  { id: "parlak", name: "Parlak", roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.03, metalness: 0.55, price: 0 },
+  { id: "parlak", name: "Parlak", roughness: 0.42, clearcoat: 1, clearcoatRoughness: 0.02, metalness: 0.7, price: 0 },
   { id: "saten", name: "Saten", roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.35, metalness: 0.45, price: 28_000 },
   { id: "mat", name: "Mat", roughness: 0.72, clearcoat: 0, clearcoatRoughness: 0.6, metalness: 0.3, price: 64_000 },
 ];
@@ -36,7 +36,7 @@ export const BATTERIES: readonly BatteryOption[] = [
 ];
 
 export interface Config { paint: string; finish: string; rim: string; interior: string; battery: string }
-export const DEFAULT_CONFIG: Readonly<Config> = { paint: "iyon", finish: "parlak", rim: "grafit", interior: "karmin", battery: "long" };
+export const DEFAULT_CONFIG: Readonly<Config> = { paint: "okyanus", finish: "parlak", rim: "grafit", interior: "karmin", battery: "long" };
 
 export const byId = <T extends Option>(list: readonly T[], id: string): T | undefined => list.find((o) => o.id === id);
 
