@@ -2,17 +2,17 @@ import { shot, type Shot } from "../lib/shots";
 
 /** Bölüm çekimleri. Açılar: az=0 önden, π/2 sağ yandan, π arkadan. Uzaklıklar referans masaüstü yuvası içindir. */
 export const SHOTS = {
-  hero: shot({ az: 0.78, el: 0.1, dist: 13.0, fov: 28, ty: 0.58, head: 1 }),
-  config: shot({ az: 0.85, el: 0.16, dist: 11.4, fov: 28, ty: 0.55, head: 0.4 }),
+  hero: shot({ az: 0.78, el: 0.1, dist: 11.6, fov: 28, ty: 0.58, head: 1 }),
+  config: shot({ az: 0.85, el: 0.16, dist: 12.8, fov: 28, ty: 0.55, head: 0.4 }),
   configCabin: shot({ az: 1.25, el: 0.78, dist: 7.6, fov: 30, ty: 0.55, tz: -0.1, welcome: 1, head: 0.4 }),
   configWheel: shot({ az: 1.32, el: 0.06, dist: 5.9, fov: 30, ty: 0.42, tz: 1.1, head: 0.4 }),
   hidden: shot({ az: 0.85, el: 0.16, dist: 12.7, fov: 28, ty: 0.55, vis: 0 }),
   drive: shot({ az: -0.62, el: 0.07, dist: 12.4, fov: 28, ty: 0.55, head: 1, night: 0.25 }),
-  park: shot({ az: 0.0001, el: 1.4, dist: 18.9, fov: 28, ty: 0, tz: 0, carYaw: Math.PI / 2, head: 0.3 }),
+  park: shot({ az: 2.45, el: 0.1, dist: 12.6, fov: 28, ty: 0.55, head: 0 }),
 } satisfies Record<string, Shot>;
 
 export const TECH_SHOTS: Record<string, Shot> = {
-  aero: shot({ az: Math.PI / 2, el: 0.02, dist: 13.2, fov: 24, ty: 0.55 }),
+  aero: shot({ az: Math.PI / 2, el: 0.02, dist: 15.2, fov: 24, ty: 0.55 }),
   light: shot({ az: 0.32, el: 0.06, dist: 7.0, fov: 28, ty: 0.5, tz: 1.3, head: 1, night: 0.45 }),
   chassis: shot({ az: 0.95, el: 0.015, dist: 8.9, fov: 30, ty: 0.32 }),
   cabin: shot({ az: 1.05, el: 0.62, dist: 8.4, fov: 30, ty: 0.6, welcome: 1 }),

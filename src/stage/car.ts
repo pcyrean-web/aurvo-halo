@@ -55,7 +55,7 @@ export async function loadCar(url: string, onProgress?: (f: number) => void): Pr
   const model = gltf.scene;
 
   const mats = new Map<string, MeshStandardMaterial>();
-  let paintHasUv = false;
+  let paintHasUv = false as boolean;
   model.traverse((o) => {
     if (!isMesh(o)) return;
     const list = Array.isArray(o.material) ? o.material : [o.material];

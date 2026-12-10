@@ -1,5 +1,6 @@
 // Yalnızca geliştirme: çekimleri tek tek denemek için (derlemeye girmez).
 import { Stage } from "./stage/stage";
+import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 import { loadCar } from "./stage/car";
 import { frameSlot, shot } from "./lib/shots";
 import { SHOTS, STORY } from "./stage/shots-def";
@@ -11,9 +12,10 @@ stage.resize(innerWidth, innerHeight);
 stage.setTheme({ dark: q.get("t") !== "light", bg: q.get("t") === "light" ? "#eeefe9" : "#101513" });
 if (q.get("transparent")) document.body.style.background = "transparent";
 if (q.get("t") === "light") document.body.style.background = "#eeefe9";
-const car = await loadCar(q.get("m") ?? "/model/aurvo-halo.glb");
+const [car, env] = await Promise.all([loadCar(q.get("m") ?? "/model/aurvo-halo.glb"), new HDRLoader().loadAsync("/env/studio.hdr").catch(() => null)]);
+if (env) stage.setEnvironment(env);
 stage.setCar(car);
-const p = PAINTS.find((x) => x.id === (q.get("paint") ?? "iyon")) ?? PAINTS[0]!;
+const p = PAINTS.find((x) => x.id === (q.get("paint") ?? "okyanus")) ?? PAINTS[0]!;
 car.setPaint(p, FINISHES.find((x) => x.id === (q.get("finish") ?? "parlak")) ?? FINISHES[0]!);
 car.setRim(RIMS.find((x) => x.id === (q.get("rim") ?? "grafit")) ?? RIMS[0]!);
 car.setInterior(INTERIORS.find((x) => x.id === (q.get("int") ?? "karmin")) ?? INTERIORS[0]!);

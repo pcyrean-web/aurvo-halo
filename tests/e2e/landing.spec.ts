@@ -90,6 +90,7 @@ test("yapılandırıcı fiyatı, adresi ve kaydı günceller", async ({ page }) 
   await page.locator("#yapilandir").scrollIntoViewIfNeeded();
   const p0 = await price.textContent();
   await page.locator('[data-config] input[name="paint"][value="kizil"]').check({ force: true });
+  await page.locator('[data-config] [role="tab"][data-tab="rim"]').click();
   await page.locator('[data-config] input[name="rim"][value="bronz"]').check({ force: true });
   await expect(price).not.toHaveText(p0 ?? "");
   await expect(page).toHaveURL(/renk=kizil/);
@@ -101,13 +102,27 @@ test("yapılandırıcı fiyatı, adresi ve kaydı günceller", async ({ page }) 
   await expect(page.locator('[data-config] input[name="finish"][value="mat"]')).toBeChecked();
 });
 
-test("yapılandırıcı görünüm düğmeleri aria-pressed durumunu taşır", async ({ page }) => {
+test("yapılandırıcı tek sekme satırı: tıklama ve ok tuşlarıyla gezilir, yalnızca bir panel görünür", async ({ page }) => {
   await open(page);
-  const cabin = page.locator('[data-view="cabin"]');
-  await cabin.scrollIntoViewIfNeeded();
-  await cabin.click();
-  await expect(cabin).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator('[data-view="ext"]')).toHaveAttribute("aria-pressed", "false");
+  const tabs = page.locator('[data-config] [role="tab"]');
+  await expect(tabs).toHaveCount(5);
+  await expect(page.locator('[data-config] [role="tab"]', { hasText: "Jant" })).toHaveCount(1);
+  const rim = page.locator('[data-config] [role="tab"][data-tab="rim"]');
+  await rim.scrollIntoViewIfNeeded();
+  await rim.click();
+  await expect(rim).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#cp-rim")).toBeVisible();
+  await expect(page.locator("#cp-paint")).toBeHidden();
+  await page.keyboard.press("ArrowRight");
+  const cabin = page.locator('[data-config] [role="tab"][data-tab="interior"]');
+  await expect(cabin).toHaveAttribute("aria-selected", "true");
+  await expect(cabin).toBeFocused();
+  await expect(page.locator("#cp-interior")).toBeVisible();
+  await page.keyboard.press("Home");
+  await expect(page.locator('[data-config] [role="tab"][data-tab="paint"]')).toBeFocused();
+  // Sekme etiketleri kırpılmaz.
+  const clipped = await tabs.evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).length);
+  expect(clipped).toBe(0);
 });
 
 test("3B araç kaydırıcısı ok tuşlarıyla döner", async ({ page }) => {

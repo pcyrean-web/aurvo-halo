@@ -34,7 +34,7 @@ describe("config", () => {
     expect(parseStoredConfig(JSON.stringify({ paint: "iyon" }))).toBeNull();
   });
   it("özet ve para biçimi", () => {
-    expect(describeConfig({ ...DEFAULT_CONFIG })).toContain("İyon Yeşili");
+    expect(describeConfig({ ...DEFAULT_CONFIG })).toContain("Derin Okyanus");
     expect(formatTRY(2_450_000).replace(/\s/g, " ")).toMatch(/2\.450\.000/);
   });
 });
