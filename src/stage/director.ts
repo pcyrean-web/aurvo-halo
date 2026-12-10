@@ -154,7 +154,7 @@ export async function startDirector(o: DirectorOptions): Promise<void> {
       const home = Math.round((yaw + idleYaw) / (Math.PI * 2)) * Math.PI * 2 - idleYaw;
       if (Math.abs(yaw - home) > 0.002) { yaw += (home - yaw) * (o.motion ? damp(3, dt) : 1); busy = true; }
     }
-    if (o.motion && heroWeight > 0.5 && !dragging && now - lastInput > 2500 && !document.hidden) { idleYaw -= dt * 0.16; busy = true; }
+    if (o.motion && heroWeight > 0.5 && !dragging && now - lastInput > 2500 && now - lastInput < 22_000 && !document.hidden) { idleYaw -= dt * 0.16; busy = true; }
     pointer.x += (pointer.tx - pointer.x) * damp(6, dt); pointer.y += (pointer.ty - pointer.y) * damp(6, dt);
     if (Math.abs(pointer.tx - pointer.x) > 0.002) busy = true;
     let flash = 0;
@@ -184,7 +184,8 @@ export async function startDirector(o: DirectorOptions): Promise<void> {
 
   const onResize = (): void => { stage.resize(innerWidth, innerHeight); build(); invalidate(); };
   addEventListener("resize", onResize);
-  addEventListener("scroll", invalidate, { passive: true });
+  // Kaydırma da "etkileşim" sayılır: hero'ya dönünce otomatik dönüş kısa bir süre yeniden başlar.
+  addEventListener("scroll", () => { lastInput = performance.now(); invalidate(); }, { passive: true });
   document.addEventListener("visibilitychange", invalidate);
   new ResizeObserver(() => { build(); invalidate(); }).observe(document.body);
   readTheme();

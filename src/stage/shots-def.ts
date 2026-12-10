@@ -20,7 +20,7 @@ export const TECH_SHOTS: Record<string, Shot> = {
 
 /** Hikâye: ilerleme oranına (0..1) bağlı çekimler. Araç uzaktan gelir, kamera döner, gece olur, varışta kapılar açılır. */
 export const STORY: readonly [number, Shot][] = [
-  [0, shot({ az: 1.32, el: 0.05, dist: 11.6, fov: 30, ty: 0.55, carZ: -9, odo: 0, road: 1, night: 0.35, head: 1 })],
+  [0, shot({ az: 0.16, el: 0.07, dist: 11.6, fov: 30, ty: 0.55, carZ: -10, odo: 0, road: 1, night: 0.35, head: 1 })],
   [0.2, shot({ az: 1.32, el: 0.05, dist: 11.6, fov: 30, ty: 0.55, carZ: 0, odo: 15, road: 1, night: 0.35, head: 1 })],
   [0.44, shot({ az: 0.42, el: 0.06, dist: 11.6, fov: 30, ty: 0.5, odo: 120, road: 1, night: 0.55, head: 1 })],
   [0.68, shot({ az: 2.55, el: 0.12, dist: 11.3, fov: 30, ty: 0.55, odo: 230, road: 1, night: 1, head: 1 })],

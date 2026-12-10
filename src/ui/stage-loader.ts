@@ -6,7 +6,13 @@ type GLSupport = "hw" | "software" | "none";
 function glSupport(): GLSupport {
   try {
     const ctx = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
-    if (ctx) { ctx.getExtension("WEBGL_lose_context")?.loseContext(); return "hw"; }
+    if (ctx) {
+      // Bazı tarayıcılar yazılımsal çizicide performans uyarısı vermez; çizici adına da bakılır.
+      const info = ctx.getExtension("WEBGL_debug_renderer_info");
+      const name = String(ctx.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : ctx.RENDERER));
+      ctx.getExtension("WEBGL_lose_context")?.loseContext();
+      return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name) ? "software" : "hw";
+    }
     const soft = document.createElement("canvas").getContext("webgl2");
     soft?.getExtension("WEBGL_lose_context")?.loseContext();
     return soft ? "software" : "none";

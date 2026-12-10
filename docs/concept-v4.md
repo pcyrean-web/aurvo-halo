@@ -48,3 +48,9 @@ Araç her bölümde DOM'daki bir **"araç yuvası"na** (`data-car-slot`) oturur:
 ## Tema
 - Koyu: zemin oklch(0.17 0.012 165), 3 yüzey seviyesi, gövde ≥ 7:1, ikincil ≥ 4.5:1, kenarlık ≥ 3:1 (birim testle ölçülür).
 - Açık: sıcak kırık beyaz zemin, beyaz kartlar, koyu yeşil `--accent-text`.
+
+
+## Uygulama notu (v4 son durum)
+- **GPU'suz cihaz kararı:** WebGL2 bağlamı `failIfMajorPerformanceCaveat` ile açılır; ayrıca çizici adı SwiftShader/llvmpipe/yazılımsal ise 3B sahne açılmaz, sahnemizden render edilmiş poster ve hikâye görselleri gösterilir (pil ve akıcılık için). `?gl=force` yalnızca test/ekran görüntüsü araçları içindir.
+- **Mobil yapılandırıcı:** seçenek grupları sekmeli (Boya · Yüzey · Jant · İç · Batarya); araç her seçimde ekranda kalır.
+- **Sis kameraya göre ölçeklenir:** dar ekranda kamera uzaklaşsa da araç soluklaşmaz.
