@@ -4,7 +4,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default defineConfig([
-  globalIgnores(["dist/**", "coverage/**", "playwright-report/**", "test-results/**", "node_modules/**"]),
+  globalIgnores(["lab.html", "src/lab.ts", "public/**", "tests/tools/**/*.cjs", "dist/**", "coverage/**", "playwright-report/**", "test-results/**", "node_modules/**"]),
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
   {
@@ -14,6 +14,7 @@ export default defineConfig([
     },
     rules: {
       "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
+      "@typescript-eslint/restrict-plus-operands": ["error", { allowNumberAndString: true }],
     },
   },
   {

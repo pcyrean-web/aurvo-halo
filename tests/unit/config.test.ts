@@ -1,35 +1,40 @@
-import { describe as d, expect, it } from "vitest";
-import { BASE_PRICE, computePrice, DEFAULT_CONFIG, describe, formatTRY, isValidConfig, parseConfig, parseStoredConfig, rangeFor, serializeConfig } from "../../src/lib/config";
+import { describe, expect, it } from "vitest";
+import { BASE_PRICE, DEFAULT_CONFIG, computePrice, describeConfig, formatTRY, isValidConfig, parseConfig, parseStoredConfig, rangeFor, serializeConfig } from "../../src/lib/config";
 
-d("config", () => {
+describe("config", () => {
   it("varsayılan yapılandırma geçerli ve fiyatı doğru", () => {
     expect(isValidConfig(DEFAULT_CONFIG)).toBe(true);
-    expect(computePrice({ ...DEFAULT_CONFIG })).toBe(BASE_PRICE + 38_000 + 180_000);
+    expect(computePrice({ ...DEFAULT_CONFIG })).toBe(BASE_PRICE + 42_000 + 180_000);
   });
-  it("temel paket ek ücretsiz", () => {
-    expect(computePrice({ color: "kutup", battery: "std" })).toBe(BASE_PRICE);
+  it("tüm ek seçenekler toplanır", () => {
+    expect(computePrice({ paint: "kizil", finish: "mat", rim: "bronz", interior: "kum", battery: "std" })).toBe(BASE_PRICE + 42_000 + 64_000 + 24_000 + 22_000);
   });
-  it("geçersiz yapılandırmada hata fırlatır", () => {
-    expect(() => computePrice({ color: "pembe", battery: "std" })).toThrow(RangeError);
-    expect(() => describe({ color: "pembe", battery: "yok" })).toThrow(RangeError);
+  it("geçersiz değer reddedilir", () => {
+    expect(isValidConfig({ ...DEFAULT_CONFIG, paint: "pembe" })).toBe(false);
+    expect(isValidConfig({ ...DEFAULT_CONFIG, rim: 3 })).toBe(false);
+    expect(() => computePrice({ ...DEFAULT_CONFIG, finish: "yok" })).toThrow(RangeError);
+    expect(() => describeConfig({ ...DEFAULT_CONFIG, interior: "yok" })).toThrow(RangeError);
   });
   it("menzil bataryaya bağlı", () => {
-    expect(rangeFor({ color: "kutup", battery: "long" })).toBe(712);
-    expect(rangeFor({ color: "kutup", battery: "std" })).toBe(612);
+    expect(rangeFor({ ...DEFAULT_CONFIG, battery: "std" })).toBe(612);
+    expect(rangeFor({ ...DEFAULT_CONFIG })).toBe(712);
   });
-  it("URL gidiş-dönüş ve beyaz liste", () => {
-    const c = { color: "kizil", battery: "std" };
+  it("URL gidiş-dönüş, kısmi parametre ve beyaz liste", () => {
+    const c = { paint: "okyanus", finish: "saten", rim: "krom", interior: "gece", battery: "std" };
     expect(parseConfig("?" + serializeConfig(c))).toEqual(c);
-    expect(parseConfig("?renk=<script>&batarya=std")).toBeNull();
-    expect(parseConfig("")).toBeNull();
+    expect(parseConfig("?renk=kutup")).toEqual({ ...DEFAULT_CONFIG, paint: "kutup" });
+    expect(parseConfig("?renk=<script>")).toBeNull();
+    expect(parseConfig("?utm=x")).toBeNull();
   });
   it("saklanan veriyi güvenli okur", () => {
     expect(parseStoredConfig(null)).toBeNull();
     expect(parseStoredConfig("{bozuk")).toBeNull();
     expect(parseStoredConfig("42")).toBeNull();
-    expect(parseStoredConfig(JSON.stringify({ color: "okyanus", battery: "long" }))).toEqual({ color: "okyanus", battery: "long" });
+    expect(parseStoredConfig(JSON.stringify({ ...DEFAULT_CONFIG, paint: "obsidyen" }))).toEqual({ ...DEFAULT_CONFIG, paint: "obsidyen" });
+    expect(parseStoredConfig(JSON.stringify({ paint: "iyon" }))).toBeNull();
   });
-  it("TL biçimi", () => {
+  it("özet ve para biçimi", () => {
+    expect(describeConfig({ ...DEFAULT_CONFIG })).toContain("İyon Yeşili");
     expect(formatTRY(2_450_000).replace(/\s/g, " ")).toMatch(/2\.450\.000/);
   });
 });

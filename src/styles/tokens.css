@@ -1,78 +1,65 @@
-/* Ham palet → anlamsal token'lar → bileşen. Hareket token'ları tek yerde. */
+/* Ham → anlamsal token'lar. Kontrast oranları tests/unit/contrast.test.ts ile ölçülür. */
 :root {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-
-  --lime-300: oklch(0.9 0.19 125);
-  --lime-600: oklch(0.47 0.13 135);
-  --ink-950: oklch(0.15 0.006 150);
-  --ink-900: oklch(0.19 0.007 150);
-  --ink-800: oklch(0.24 0.008 150);
-  --ink-600: oklch(0.36 0.01 150);
-  --paper-50: oklch(0.975 0.006 100);
-  --paper-100: oklch(0.94 0.008 100);
-
+  --font-sans: "Inter", "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
-  --radius-s: 8px; --radius-m: 14px; --radius-l: 22px; --radius-pill: 999px;
-
-  --dur-1: 120ms; --dur-2: 200ms; --dur-3: 320ms; --dur-4: 600ms;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
-  --step-2: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem);
-  --step-3: clamp(2.2rem, 1.5rem + 3.4vw, 4.4rem);
-  --step-hero: clamp(3rem, 1rem + 9vw, 9.5rem);
+  --r-1: 6px; --r-2: 10px; --r-3: 16px; --r-pill: 999px;
+  --wrap: 1240px;
+  --section-gap: clamp(64px, 9vw, 128px);
+  --t-fast: 160ms; --t-mid: 280ms; --t-slow: 520ms;
+  --ease-out: cubic-bezier(.2, .7, .2, 1); --ease-io: cubic-bezier(.6, 0, .2, 1);
+  --fs-hero: clamp(2.9rem, 7.4vw, 7.2rem);
+  --fs-h2: clamp(2rem, 4.4vw, 3.6rem);
+  --fs-h3: clamp(1.15rem, 1.6vw, 1.4rem);
+  --fs-lead: clamp(1.05rem, 1.35vw, 1.25rem);
+  --fs-body: 1rem; --fs-small: .875rem; --fs-mono: .78rem;
+  color-scheme: dark light;
 }
 
-/* Koyu tema: yeşile çalan, tonlu koyu zemin (saf siyah değil) + 3 belirgin yüzey seviyesi. */
-[data-theme="dark"] {
+:root, :root[data-theme="dark"] {
+  --bg: oklch(0.17 0.012 165);
+  --surface-1: oklch(0.205 0.013 165);
+  --surface-2: oklch(0.245 0.015 165);
+  --surface-3: oklch(0.295 0.016 165);
+  --fg: oklch(0.97 0.006 120);
+  --fg-2: oklch(0.82 0.012 150);
+  --fg-3: oklch(0.74 0.012 155);
+  --hairline: oklch(0.34 0.014 165);
+  --border-ui: oklch(0.6 0.016 160);
+  --accent: oklch(0.89 0.19 125);
+  --accent-text: oklch(0.89 0.19 125);
+  --on-accent: oklch(0.2 0.04 130);
+  --accent-soft: oklch(0.89 0.19 125 / 0.14);
+  --danger: oklch(0.78 0.15 28);
+  --ok: oklch(0.86 0.15 150);
+  --focus: oklch(0.89 0.19 125);
+  --shadow: 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 18px 48px -24px oklch(0 0 0 / 0.7);
+  --stage-fog: #0f1513;
+  --night: oklch(0.1 0.02 250);
+  --sheen: oklch(1 0 0 / 0.05);
   color-scheme: dark;
-  --bg: oklch(0.19 0.017 165);
-  --bg-elev: oklch(0.265 0.019 165);
-  --bg-elev-2: oklch(0.34 0.021 165);
-  --fg: oklch(0.975 0.006 120);
-  --fg-muted: oklch(0.84 0.014 150);
-  --border: oklch(0.48 0.022 165);      /* kart/bölüm ayırıcı (dekoratif) */
-  --border-ui: oklch(0.62 0.025 160);  /* form alanı, seçenek, düğme çerçevesi (≥3:1) */
-  --accent: oklch(0.88 0.17 125);
-  --accent-hover: oklch(0.93 0.15 125);
-  --accent-text: oklch(0.88 0.17 125);
-  --on-accent: oklch(0.2 0.03 130);
-  --danger-text: oklch(0.8 0.14 25);
-  --hero-car: #dfe3da;
-  --header-bg: oklch(0.19 0.017 165 / 0.84);
-  --shadow-soft: 0 30px 80px -40px oklch(0 0 0 / 0.8);
-  --cta-bg: var(--accent); --cta-fg: oklch(0.2 0.03 130);
-  --cta-btn-bg: oklch(0.2 0.02 165); --cta-btn-fg: oklch(0.97 0.01 120);
-  --cta-outline: oklch(0.2 0.03 130);
-  --gl-opacity: 0.85;
-  --car-shadow: oklch(0 0 0 / 0.75);
 }
 
-/* Açık tema: tonlu krem zemin, beyaz kartlar, koyu yeşil vurgu (parlak limon yalnızca koyu temada). */
-[data-theme="light"] {
+:root[data-theme="light"] {
+  --bg: oklch(0.965 0.007 110);
+  --surface-1: oklch(0.995 0.002 110);
+  --surface-2: oklch(0.935 0.01 120);
+  --surface-3: oklch(0.895 0.013 125);
+  --fg: oklch(0.2 0.016 160);
+  --fg-2: oklch(0.38 0.016 160);
+  --fg-3: oklch(0.44 0.016 160);
+  --hairline: oklch(0.86 0.01 130);
+  --border-ui: oklch(0.56 0.016 160);
+  --accent: oklch(0.47 0.13 136);
+  --accent-text: oklch(0.42 0.12 138);
+  --on-accent: oklch(0.99 0.004 110);
+  --accent-soft: oklch(0.47 0.13 136 / 0.1);
+  --danger: oklch(0.5 0.17 28);
+  --ok: oklch(0.45 0.12 150);
+  --focus: oklch(0.42 0.12 138);
+  --shadow: 0 1px 0 oklch(1 0 0 / 0.7) inset, 0 20px 40px -28px oklch(0.3 0.03 160 / 0.45);
+  --stage-fog: #eceee6;
+  --night: oklch(0.2 0.03 250);
+  --sheen: oklch(1 0 0 / 0.6);
   color-scheme: light;
-  --bg: oklch(0.945 0.012 110);
-  --bg-elev: oklch(0.995 0.003 110);
-  --bg-elev-2: oklch(0.875 0.016 110);
-  --fg: oklch(0.2 0.015 160);
-  --fg-muted: oklch(0.4 0.018 160);
-  --border: oklch(0.73 0.018 120);
-  --border-ui: oklch(0.55 0.02 150);
-  --accent: oklch(0.44 0.12 138);
-  --accent-hover: oklch(0.38 0.11 138);
-  --accent-text: oklch(0.4 0.12 138);
-  --on-accent: oklch(0.99 0.005 120);
-  --danger-text: oklch(0.47 0.18 28);
-  --hero-car: #1f2527;
-  --header-bg: oklch(0.945 0.012 110 / 0.86);
-  --shadow-soft: 0 30px 70px -45px oklch(0.3 0.02 150 / 0.45);
-  --cta-bg: oklch(0.24 0.03 165); --cta-fg: oklch(0.97 0.008 110);
-  --cta-btn-bg: oklch(0.88 0.17 125); --cta-btn-fg: oklch(0.2 0.03 130);
-  --cta-outline: oklch(0.97 0.008 110);
-  --gl-opacity: 0.55;
-  --car-shadow: oklch(0.25 0.02 150 / 0.45);
-  --card-shadow: 0 1px 2px oklch(0.3 0.02 150 / 0.1), 0 14px 32px -20px oklch(0.3 0.02 150 / 0.3);
 }

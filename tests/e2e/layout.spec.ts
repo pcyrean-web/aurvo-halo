@@ -30,3 +30,27 @@ for (const vp of viewports) {
     expect(m.overflow).toBeLessThanOrEqual(0);
   });
 }
+
+/** Bölüm içi boşluk denetimi: hiçbir öğenin (araç alanları dahil) kaplamadığı en büyük dikey aralık. */
+for (const vp of viewports) {
+  test(`bölüm içi boş aralık: ${vp.name}`, async ({ page }) => {
+    await page.setViewportSize({ width: vp.w, height: vp.h });
+    await page.goto("/");
+    await page.waitForFunction(() => document.documentElement.classList.contains("is-3d") || document.documentElement.classList.contains("no-3d"), null, { timeout: 45_000 });
+    const res = await page.evaluate(() => {
+      const out: { id: string; gap: number }[] = [];
+      for (const sec of document.querySelectorAll<HTMLElement>("main > section[data-shot]")) {
+        if (sec.id === "hikaye") continue; // Hikâye bilinçli olarak uzun, sahneye ayrılmış bir kaydırma alanıdır.
+        const sr = sec.getBoundingClientRect();
+        const boxes = [...sec.querySelectorAll<HTMLElement>("h1,h2,h3,p,button,input,label,img,figure,table,svg,[data-car-slot],.card,fieldset")]
+          .map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0)
+          .map((r) => [r.top - sr.top, r.bottom - sr.top] as const).sort((a, b) => a[0] - b[0]);
+        let reach = 0, gap = 0;
+        for (const [t, b] of boxes) { gap = Math.max(gap, t - reach); reach = Math.max(reach, b); }
+        out.push({ id: sec.id, gap: Math.round(gap) });
+      }
+      return out;
+    });
+    for (const r of res) expect(r.gap, `#${r.id} içinde boş dikey aralık`).toBeLessThanOrEqual(Math.max(160, vp.h * 0.22));
+  });
+}

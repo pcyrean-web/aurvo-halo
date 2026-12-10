@@ -1,322 +1,382 @@
 <!doctype html>
 <html lang="tr" data-theme="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AURVO Halo — Sessizliğin yeni hızı</title>
-    <meta name="description" content="AURVO Halo: kurgusal bir elektrikli gran turismo. 712 km menzil, 18 dakikada %10–80 şarj. Arayüz ve animasyon denemesidir." />
-    <meta name="theme-color" content="#0f1a15" />
-    <meta name="color-scheme" content="dark light" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" as="image" type="image/avif" href="/img/car-iyon-800.avif" imagesrcset="/img/car-iyon-480.avif 480w, /img/car-iyon-800.avif 800w, /img/car-iyon-948.avif 948w" imagesizes="(max-width: 1000px) 100vw, 960px" fetchpriority="high" />
-    <script>
-      (function () {
-        var d = document.documentElement;
-        try {
-          var s = localStorage.getItem("aurvo-theme");
-          d.dataset.theme = s === "light" || s === "dark" ? s : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        } catch (e) { d.dataset.theme = "dark"; }
-        if (matchMedia("(prefers-reduced-motion: no-preference)").matches) d.classList.add("motion-ok");
-      })();
-    </script>
-    <script type="module" src="/src/main.ts"></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#icerik">İçeriğe geç</a>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AURVO Halo — Elektrikli gran turismo (kurgusal tanıtım)</title>
+<meta name="description" content="AURVO Halo: etkileşimli 3B model, gece sürüşü hikâyesi, canlı yapılandırıcı ve menzil hesaplayıcı. Kurgusal bir marka için tasarım denemesi.">
+<meta name="theme-color" content="#121a17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f3ed" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" type="image/avif" href="/img/poster-hero-960.avif" imagesrcset="/img/poster-hero-640.avif 640w, /img/poster-hero-960.avif 960w, /img/poster-hero-1440.avif 1440w" imagesizes="(max-width: 860px) 100vw, 62vw" fetchpriority="high">
+<script>
+  (function () {
+    try {
+      var s = localStorage.getItem("aurvo-theme");
+      var t = s === "light" || s === "dark" ? s : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.dataset.theme = t;
+    } catch (e) { /* depolama yok */ }
+    var m = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.documentElement.classList.add(m ? "reduced" : "motion");
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
 
-    <header class="site-header" data-header>
-      <div class="wrap header-inner">
-        <a class="logo" href="#ust" aria-label="AURVO ana sayfa">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 46 L32 14 L50 46 M22 35 H42" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>AURVO</span>
-        </a>
-        <nav class="site-nav" id="site-nav" aria-label="Ana menü" data-nav>
-          <ul>
-            <li><a href="#tasarim">Tasarım</a></li>
-            <li><a href="#performans">Performans</a></li>
-            <li><a href="#hikaye">Hikâye</a></li>
-            <li><a href="#yapilandir">Yapılandır</a></li>
-            <li><a href="#basin">Basın</a></li>
-          </ul>
-        </nav>
-        <div class="header-actions">
-          <button class="icon-btn" type="button" data-theme-toggle aria-label="Açık temaya geç">
-            <i data-lucide="sun" class="i-sun"></i>
-            <i data-lucide="moon" class="i-moon"></i>
-          </button>
-          <button class="btn btn-primary btn-sm hide-sm" type="button" data-open-dialog>Test sürüşü</button>
-          <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
-            <span class="sr-only">Menüyü aç</span>
-            <i data-lucide="menu"></i>
-          </button>
+<header class="site-header" data-header>
+  <div class="wrap header-row">
+    <a class="brand" href="#ust" aria-label="AURVO, sayfa başı">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 26 16 5l12 21h-5.2L16 14.2 9.2 26z" fill="currentColor"/><path d="M12.6 22h6.8L16 16z" fill="currentColor" opacity=".55"/></svg>
+      <span>AURVO</span>
+    </a>
+    <nav class="route" aria-label="Bölümler">
+      <ol class="route-stops">
+        <li><a href="#hikaye" data-stop="hikaye"><span class="stop-dot" aria-hidden="true"></span>Hikâye</a></li>
+        <li><a href="#teknik" data-stop="teknik"><span class="stop-dot" aria-hidden="true"></span>Teknik</a></li>
+        <li><a href="#menzil" data-stop="menzil"><span class="stop-dot" aria-hidden="true"></span>Menzil</a></li>
+        <li><a href="#yapilandir" data-stop="yapilandir"><span class="stop-dot" aria-hidden="true"></span>Yapılandır</a></li>
+        <li><a href="#galeri" data-stop="galeri"><span class="stop-dot" aria-hidden="true"></span>Galeri</a></li>
+        <li><a href="#surus" data-stop="surus"><span class="stop-dot" aria-hidden="true"></span>Test sürüşü</a></li>
+      </ol>
+      <span class="route-line" aria-hidden="true"><span class="route-fill" data-route-fill></span></span>
+    </nav>
+    <div class="header-tools">
+      <p class="odo" aria-hidden="true"><span class="odo-num" data-odo>000</span><span class="odo-unit">km</span></p>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Açık temaya geç"><i data-lucide="sun" class="i-sun"></i><i data-lucide="moon" class="i-moon"></i></button>
+      <button class="icon-btn menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-label="Menüyü aç"><i data-lucide="menu"></i></button>
+    </div>
+  </div>
+</header>
+
+<dialog class="menu-sheet" id="menu" aria-label="Bölümler">
+  <div class="menu-head"><span class="eyebrow">Rota</span><button class="icon-btn" type="button" data-menu-close aria-label="Menüyü kapat"><i data-lucide="x"></i></button></div>
+  <ol class="menu-list">
+    <li><a href="#hikaye"><span class="menu-km">01</span>Hikâye</a></li>
+    <li><a href="#teknik"><span class="menu-km">02</span>Teknik tur</a></li>
+    <li><a href="#menzil"><span class="menu-km">03</span>Menzil</a></li>
+    <li><a href="#yapilandir"><span class="menu-km">04</span>Yapılandır</a></li>
+    <li><a href="#galeri"><span class="menu-km">05</span>Galeri</a></li>
+    <li><a href="#surus"><span class="menu-km">07</span>Test sürüşü</a></li>
+  </ol>
+</dialog>
+
+<div class="stage" data-stage aria-hidden="true"><canvas data-canvas></canvas></div>
+<p class="stage-status" data-stage-status role="status" aria-live="polite"></p>
+
+<main id="icerik">
+<section class="hero" id="ust" data-shot="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow"><span class="dot" aria-hidden="true"></span>Yeni AURVO Halo · Elektrikli gran turismo</p>
+      <h1 id="hero-title" class="hero-title">Sessizliğin <span class="accent">yeni hızı.</span></h1>
+    </div>
+    <div class="hero-car car-slot" data-car-slot>
+      <picture class="poster"><source type="image/avif" srcset="/img/poster-hero-640.avif 640w, /img/poster-hero-960.avif 960w, /img/poster-hero-1440.avif 1440w" sizes="(max-width: 860px) 100vw, 62vw"><source type="image/webp" srcset="/img/poster-hero-640.webp 640w, /img/poster-hero-960.webp 960w, /img/poster-hero-1440.webp 1440w" sizes="(max-width: 860px) 100vw, 62vw"><img src="/img/poster-hero-1440.webp" alt="İyon yeşili AURVO Halo, önden üç çeyrek açıdan stüdyo görünümü" width="1440" height="810" loading="eager" fetchpriority="high" decoding="async"></picture>
+      <div class="orbit" data-orbit role="slider" tabindex="0" aria-label="Aracı döndür (ok tuşları)" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-valuetext="0 derece"></div>
+    </div>
+    <div class="hero-bottom">
+      <p class="hero-sub">Tek şarjla 712 km. On sekiz dakikada %10'dan %80'e. Makas kapılar, 800 V mimari ve rüzgâr tünelinde şekillenmiş bir gövde.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#yapilandir" data-magnetic>Halo'nu yapılandır <i data-lucide="arrow-right"></i></a>
+        <a class="btn btn-ghost" href="#surus" data-magnetic>Test sürüşü ayarla</a>
+      </div>
+      <p class="drag-hint" data-drag-hint><i data-lucide="move-horizontal"></i><span>Sürükleyin ve 360° inceleyin</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="hikaye" data-shot="story" data-story aria-labelledby="story-title">
+  <div class="story-sticky">
+    <div class="wrap story-grid">
+      <div class="story-text">
+        <p class="eyebrow"><span class="num">01</span> Hikâye</p>
+        <h2 id="story-title" class="h2">Bir gece, 712 kilometre.</h2>
+        <ol class="chapters">
+          <li class="chapter is-active" data-chapter="0">
+            <p class="chapter-meta"><span>21:40 · İstanbul</span><span>%100 · 712 km</span></p>
+            <h3 class="h3">Sessiz kalkış</h3>
+            <p>Halo karanlıktan süzülür. Motor sesi yok; yalnızca lastiklerin asfaltla konuşması.</p>
+            <picture class="chapter-still"><source type="image/avif" srcset="/img/story-1-640.avif 640w, /img/story-1-1280.avif 1280w" sizes="(max-width: 860px) 100vw, 50vw"><source type="image/webp" srcset="/img/story-1-640.webp 640w, /img/story-1-1280.webp 1280w" sizes="(max-width: 860px) 100vw, 50vw"><img src="/img/story-1-1280.webp" alt="Gece yolunda farları yanan AURVO Halo, yandan görünüm" width="1280" height="720" loading="lazy" decoding="async"></picture>
+          </li>
+          <li class="chapter" data-chapter="1">
+            <p class="chapter-meta"><span>23:10 · Bolu Dağı</span><span>%74 · 527 km</span></p>
+            <h3 class="h3">Rüzgârla şekillenmiş</h3>
+            <p>0,21 Cd'lik gövde havayı yarmaz, yönlendirir. Virajlarda alçak ağırlık merkezi aracı yola bastırır.</p>
+            <picture class="chapter-still"><source type="image/avif" srcset="/img/story-2-640.avif 640w, /img/story-2-1280.avif 1280w" sizes="(max-width: 860px) 100vw, 50vw"><source type="image/webp" srcset="/img/story-2-640.webp 640w, /img/story-2-1280.webp 1280w" sizes="(max-width: 860px) 100vw, 50vw"><img src="/img/story-2-1280.webp" alt="Alçak açıdan önden AURVO Halo" width="1280" height="720" loading="lazy" decoding="async"></picture>
+          </li>
+          <li class="chapter" data-chapter="2">
+            <p class="chapter-meta"><span>01:30 · Ankara</span><span>%46 · 328 km</span></p>
+            <h3 class="h3">Gece görüşü</h3>
+            <p>Uyarlanır LED farlar karşı şeridi kesip yolu aydınlatır. Arka ışık şeridi takip edenlere sakin bir iz bırakır.</p>
+            <picture class="chapter-still"><source type="image/avif" srcset="/img/story-3-640.avif 640w, /img/story-3-1280.avif 1280w" sizes="(max-width: 860px) 100vw, 50vw"><source type="image/webp" srcset="/img/story-3-640.webp 640w, /img/story-3-1280.webp 1280w" sizes="(max-width: 860px) 100vw, 50vw"><img src="/img/story-3-1280.webp" alt="Gece, arkadan üç çeyrek açıdan, arka lambaları yanan AURVO Halo" width="1280" height="720" loading="lazy" decoding="async"></picture>
+          </li>
+          <li class="chapter" data-chapter="3">
+            <p class="chapter-meta"><span>03:05 · Kapadokya</span><span>%9 · 64 km</span></p>
+            <h3 class="h3">Varış</h3>
+            <p>712 kilometre sonra makas kapılar yukarı kalkar. 18 dakikalık şarj, kahvenizden kısa sürer.</p>
+            <picture class="chapter-still"><source type="image/avif" srcset="/img/story-4-640.avif 640w, /img/story-4-1280.avif 1280w" sizes="(max-width: 860px) 100vw, 50vw"><source type="image/webp" srcset="/img/story-4-640.webp 640w, /img/story-4-1280.webp 1280w" sizes="(max-width: 860px) 100vw, 50vw"><img src="/img/story-4-1280.webp" alt="Kuşbakışı, makas kapıları açık AURVO Halo" width="1280" height="720" loading="lazy" decoding="async"></picture>
+          </li>
+        </ol>
+        <div class="story-meter" aria-hidden="true">
+          <div class="meter-row"><span>Batarya</span><span data-story-batt>%100</span></div>
+          <div class="meter-bar"><span data-story-bar></span></div>
+          <div class="meter-steps"><span data-step="0"></span><span data-step="1"></span><span data-step="2"></span><span data-step="3"></span></div>
         </div>
       </div>
+      <div class="story-car car-slot" data-car-slot></div>
+    </div>
+  </div>
+</section>
+
+<section class="tech" id="teknik" data-shot="tech" aria-labelledby="tech-title">
+  <div class="wrap tech-grid">
+    <header class="section-head">
+      <p class="eyebrow"><span class="num">02</span> Teknik tur</p>
+      <h2 id="tech-title" class="h2">Her parçanın bir görevi var.</h2>
     </header>
-
-    <main id="icerik" tabindex="-1">
-      <section class="hero" id="ust" aria-labelledby="hero-title">
-        <canvas class="hero-gl" aria-hidden="true" data-hero-gl></canvas>
-        <div class="hero-grain" aria-hidden="true"></div>
-        <div class="wrap hero-inner">
-          <p class="eyebrow hero-eyebrow" data-hero-fade>Yeni AURVO Halo · Elektrikli gran turismo</p>
-          <h1 class="hero-title" id="hero-title" data-split>Sessizliğin <em>yeni hızı.</em></h1>
-          <div class="hero-car" data-hero-car>
-            <picture>
-              <source type="image/avif" srcset="/img/car-iyon-480.avif 480w, /img/car-iyon-800.avif 800w, /img/car-iyon-948.avif 948w" sizes="(max-width: 1000px) 100vw, 960px" />
-              <source type="image/webp" srcset="/img/car-iyon-480.webp 480w, /img/car-iyon-800.webp 800w, /img/car-iyon-948.webp 948w" sizes="(max-width: 1000px) 100vw, 960px" />
-              <img src="/img/car-iyon-800.webp" width="948" height="286" alt="İyon yeşili AURVO Halo, yandan görünüm: alçak, akıcı hatlı elektrikli gran turismo" decoding="async" loading="eager" fetchpriority="high" />
-            </picture>
-            <span class="hero-sweep" aria-hidden="true"></span>
-          </div>
-          <div class="hero-bottom">
-            <p class="hero-sub" data-hero-fade>Tek şarjla 712 km. On sekiz dakikada yola hazır. Rüzgârla şekillenmiş, sessizlikle tamamlanmış bir gövde.</p>
-            <div class="hero-actions" data-hero-fade>
-              <a class="btn btn-primary" href="#yapilandir">Halo'nu yapılandır</a>
-              <button class="btn btn-ghost" type="button" data-open-dialog>Test sürüşü ayarla</button>
-            </div>
-          </div>
-        </div>
-        <button class="motion-toggle" type="button" aria-pressed="false" data-gl-toggle hidden>
-          <i data-lucide="pause" class="i-pause"></i><i data-lucide="play" class="i-play"></i><span data-gl-label>Arka plan hareketini durdur</span>
-        </button>
-        <a class="scroll-cue" href="#tasarim" aria-label="Tasarım bölümüne in"><span aria-hidden="true"></span></a>
-      </section>
-
-      <section class="section" id="tasarim" aria-labelledby="tasarim-title" tabindex="-1">
-        <div class="wrap">
-          <header class="section-head" data-reveal>
-            <p class="eyebrow"><span>01</span> Tasarım</p>
-            <h2 id="tasarim-title">Her çizgi bir işe yarıyor.</h2>
-            <p class="lead">Halo'nun gövdesi rüzgâr tünelinde 1.400 saat şekillendirildi. Süs yok; yalnızca daha az direnç, daha fazla yol.</p>
-          </header>
-          <ul class="bento" role="list">
-            <li class="card card-xl" data-reveal>
-              <div class="card-copy">
-                <h3>0,19 Cd sürtünme katsayısı</h3>
-                <p>Kapalı ön yüz, aktif hava kanalları ve düz taban; otoyolda her 100 km'de daha az enerji.</p>
-              </div>
-              <picture class="media">
-                <source type="image/avif" srcset="/img/tunel-640.avif 640w, /img/tunel-1280.avif 1280w" sizes="(max-width: 600px) 90vw, (max-width: 960px) 80vw, 640px" />
-                <source type="image/webp" srcset="/img/tunel-640.webp 640w, /img/tunel-1280.webp 1280w" sizes="(max-width: 600px) 90vw, (max-width: 960px) 80vw, 640px" />
-                <img src="/img/tunel-1280.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Rüzgâr tünelinde AURVO Halo: gövde üzerinden akan beyaz hava çizgileri" />
-              </picture>
-            </li>
-            <li class="card" data-reveal>
-              <i data-lucide="zap" class="icon"></i>
-              <h3>800 V mimari</h3>
-              <p>Daha ince kablolar, daha az ısı, daha hızlı şarj.</p>
-            </li>
-            <li class="card" data-reveal>
-              <i data-lucide="timer" class="icon"></i>
-              <h3>18 dk · %10–80</h3>
-              <p>Kahven soğumadan yola devam.</p>
-            </li>
-            <li class="card card-wide" data-reveal>
-              <picture class="media media-cabin">
-                <source type="image/avif" srcset="/img/kabin-576.avif 576w, /img/kabin-1152.avif 1152w" sizes="(max-width: 600px) 90vw, 420px" />
-                <source type="image/webp" srcset="/img/kabin-576.webp 576w, /img/kabin-1152.webp 1152w" sizes="(max-width: 600px) 90vw, 420px" />
-                <img src="/img/kabin-1152.webp" width="1152" height="864" loading="lazy" decoding="async" alt="AURVO Halo kabini: sade gösterge paneli, cam tavan ve açık yeşil dokuma koltuklar" />
-              </picture>
-              <i data-lucide="cloud-download" class="icon"></i>
-              <h3>Kablosuz güncellemelerle her yıl yenilenir</h3>
-              <p>Sürüş modları, şarj eğrisi ve kabin deneyimi; aracınız garajda dururken gelişir.</p>
-            </li>
-            <li class="card" data-reveal>
-              <i data-lucide="sunrise" class="icon"></i>
-              <h3>Tek parça cam tavan</h3>
-              <p>2,1 m² ısı yalıtımlı cam; kabine gökyüzü, güneşe kalkan.</p>
-            </li>
-            <li class="card" data-reveal>
-              <i data-lucide="leaf" class="icon"></i>
-              <h3>%42 geri dönüştürülmüş kabin</h3>
-              <p>Deri yok; okyanus plastiğinden örülmüş kumaşlar.</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section stats-section" id="performans" aria-labelledby="perf-title" tabindex="-1">
-        <div class="wrap">
-          <header class="section-head" data-reveal>
-            <p class="eyebrow"><span>02</span> Performans</p>
-            <h2 id="perf-title">Rakamlar sessizce konuşur.</h2>
-          </header>
-          <dl class="stats">
-            <div class="stat" data-reveal><dt>Menzil (WLTP, örnek)</dt><dd><span data-count="712" data-decimals="0">712</span><small>km</small></dd></div>
-            <div class="stat" data-reveal><dt>0–100 km/s</dt><dd><span data-count="3.1" data-decimals="1">3,1</span><small>sn</small></dd></div>
-            <div class="stat" data-reveal><dt>Tepe güç</dt><dd><span data-count="580" data-decimals="0">580</span><small>kW</small></dd></div>
-            <div class="stat" data-reveal><dt>Kabin gürültüsü (100 km/s)</dt><dd><span data-count="58" data-decimals="0">58</span><small>dB</small></dd></div>
-          </dl>
-          <p class="footnote">Tüm değerler kurgusaldır; bu sayfa bir tasarım denemesidir.</p>
-        </div>
-      </section>
-
-      <section class="story" id="hikaye" aria-labelledby="story-title" tabindex="-1" data-story>
-        <div class="story-track">
-          <div class="story-sticky">
-            <div class="wrap story-grid">
-              <div class="story-copy">
-                <p class="eyebrow"><span>03</span> Hikâye</p>
-                <h2 id="story-title" class="sr-only">İstanbul'dan Kapadokya'ya tek şarj</h2>
-                <ol class="chapters" role="list">
-                  <li class="chapter is-active" data-chapter>
-                    <p class="chapter-meta">06:40 · İstanbul · %100</p>
-                    <h3>Şafakla yola çık.</h3>
-                    <p>Kabin önceden ısıtıldı, rota hazır. Halo, köprüyü ilk ışıkla birlikte sessizce geçiyor.</p>
-                  </li>
-                  <li class="chapter" data-chapter>
-                    <p class="chapter-meta">09:15 · Bolu Dağı · %58</p>
-                    <h3>Virajlar senin, hesap onun.</h3>
-                    <p>Rejeneratif fren inişte enerjiyi geri kazanıyor; yokuş aşağı her kilometre, menzile geri dönüyor.</p>
-                  </li>
-                  <li class="chapter" data-chapter>
-                    <p class="chapter-meta">12:30 · Kapadokya · %21</p>
-                    <h3>728 km, tek mola.</h3>
-                    <p>Yolda bir kahvelik şarj ve vardığında hâlâ yedek menzil. Uzun yol artık bir plan değil, bir karar.</p>
-                  </li>
-                </ol>
-              </div>
-              <div class="story-visual" aria-hidden="true">
-                <div class="battery"><span class="battery-fill" data-battery></span></div>
-                <svg class="route" viewBox="0 0 600 260">
-                  <path class="route-bg" d="M20 200C120 200 140 80 250 90S380 210 470 160 560 60 590 70"/>
-                  <path class="route-fg" d="M20 200C120 200 140 80 250 90S380 210 470 160 560 60 590 70" pathLength="1" data-route/>
-                  <circle cx="20" cy="200" r="7"/><circle cx="590" cy="70" r="7"/>
-                </svg>
-                <div class="story-car" data-story-car>
-                  <picture aria-hidden="true">
-              <source type="image/avif" srcset="/img/car-iyon-480.avif 480w, /img/car-iyon-800.avif 800w, /img/car-iyon-948.avif 948w" sizes="(max-width: 860px) 40vw, 320px" />
-              <source type="image/webp" srcset="/img/car-iyon-480.webp 480w, /img/car-iyon-800.webp 800w, /img/car-iyon-948.webp 948w" sizes="(max-width: 860px) 40vw, 320px" />
-              <img src="/img/car-iyon-800.webp" width="948" height="286" alt=""  decoding="async" loading="lazy" />
-            </picture>
-                </div>
-              </div>
-            </div>
-            <div class="story-progress" aria-hidden="true"><span data-story-progress></span></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="yapilandir" aria-labelledby="config-title" tabindex="-1">
-        <div class="wrap">
-          <header class="section-head" data-reveal>
-            <p class="eyebrow"><span>04</span> Yapılandır</p>
-            <h2 id="config-title">Seninki nasıl olsun?</h2>
-          </header>
-          <div class="configurator" data-configurator>
-            <div class="stage" data-reveal>
-              <p class="stage-name" data-color-name>İyon Yeşili</p>
-              <div class="stage-car" data-stage-car>
-                <picture class="stage-pic is-active" data-pic="iyon">
-              <source type="image/avif" srcset="/img/car-iyon-480.avif 480w, /img/car-iyon-800.avif 800w, /img/car-iyon-948.avif 948w" sizes="(max-width: 960px) 92vw, 620px" />
-              <source type="image/webp" srcset="/img/car-iyon-480.webp 480w, /img/car-iyon-800.webp 800w, /img/car-iyon-948.webp 948w" sizes="(max-width: 960px) 92vw, 620px" />
-              <img src="/img/car-iyon-800.webp" width="948" height="286" alt="İyon yeşili AURVO Halo" decoding="async" loading="eager" data-car="iyon" />
-            </picture>
-              </div>
-              <div class="stage-floor" aria-hidden="true"></div>
-            </div>
-            <form class="controls" data-reveal data-config-form aria-describedby="config-note">
-              <fieldset>
-                <legend>Renk</legend>
-                <div class="swatches" data-swatches></div>
-              </fieldset>
-              <fieldset>
-                <legend>Batarya</legend>
-                <div class="options" data-options="battery"></div>
-              </fieldset>
-              <div class="summary">
-                <div><span class="summary-label">Tahmini fiyat</span><output data-price aria-live="polite">—</output></div>
-                <div><span class="summary-label">Menzil</span><output data-range>—</output></div>
-              </div>
-              <div class="controls-actions">
-                <button class="btn btn-primary" type="button" data-save-config><i data-lucide="save"></i><span>Yapılandırmayı kaydet</span></button>
-                <button class="btn btn-ghost" type="button" data-copy-link><i data-lucide="copy"></i><span>Bağlantıyı kopyala</span></button>
-              </div>
-              <p class="status" role="status" data-config-status></p>
-              <p class="footnote" id="config-note">Fiyatlar örnektir. Kayıt yalnızca bu tarayıcıda tutulur; hiçbir veri gönderilmez.</p>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="basin" aria-labelledby="press-title" tabindex="-1">
-        <div class="wrap">
-          <header class="section-head" data-reveal>
-            <p class="eyebrow"><span>05</span> Basın</p>
-            <h2 id="press-title">İlk sürüşten sonra.</h2>
-          </header>
-          <div class="press">
-            <figure class="quote" data-reveal>
-              <blockquote><p>“Halo, hızlı olmayı bağırmadan anlatan nadir otomobillerden.”</p></blockquote>
-              <figcaption><strong>Rota Haftalık</strong><span>Kurgusal yayın</span></figcaption>
-            </figure>
-            <figure class="quote quote-accent" data-reveal>
-              <blockquote><p>“Şarj istasyonunda geçirdiğimiz on sekiz dakika, yolculuğun en kısa molasıydı.”</p></blockquote>
-              <figcaption><strong>Elektrikli Gündem</strong><span>Kurgusal yayın</span></figcaption>
-            </figure>
-            <figure class="quote" data-reveal>
-              <blockquote><p>“Kabinde duyduğunuz tek şey kendi düşünceleriniz.”</p></blockquote>
-              <figcaption><strong>Motor Defteri</strong><span>Kurgusal yayın</span></figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section class="cta" aria-labelledby="cta-title">
-        <div class="wrap cta-inner" data-reveal>
-          <h2 id="cta-title">Sessizliği bir kez dene.</h2>
-          <p>Sana en yakın AURVO stüdyosunda 45 dakikalık test sürüşü.</p>
-          <div class="cta-actions">
-            <button class="btn btn-dark" type="button" data-open-dialog>Test sürüşü ayarla</button>
-            <a class="btn btn-outline-dark" href="#yapilandir">Önce yapılandır</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <div>
-          <a class="logo" href="#ust" aria-label="AURVO, sayfa başına dön"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 46 L32 14 L50 46 M22 35 H42" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AURVO</span></a>
-          <p class="footnote">AURVO kurgusal bir markadır. Bu sayfa bir arayüz ve animasyon denemesidir; tüm ürün değerleri, fiyatlar ve alıntılar örnektir. Görseller SVG ve WebGL ile çizildi.</p>
-        </div>
-        <nav aria-label="Alt menü">
-          <ul>
-            <li><a href="#tasarim">Tasarım</a></li>
-            <li><a href="#performans">Performans</a></li>
-            <li><a href="#hikaye">Hikâye</a></li>
-            <li><a href="#yapilandir">Yapılandır</a></li>
-            <li><a href="#basin">Basın</a></li>
-          </ul>
-        </nav>
+    <div class="tech-car car-slot" data-car-slot>
+      <img class="tech-fallback" src="/img/story-2-640.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+    </div>
+    <div class="tech-panel">
+      <div class="tabs" role="tablist" aria-label="Teknik özellikler">
+        <button class="tab" role="tab" id="tab-aero" aria-controls="panel-aero" aria-selected="true" data-tech="aero"><i data-lucide="wind"></i>Aerodinamik</button>
+        <button class="tab" role="tab" id="tab-light" aria-controls="panel-light" aria-selected="false" tabindex="-1" data-tech="light"><i data-lucide="lightbulb"></i>Işık imzası</button>
+        <button class="tab" role="tab" id="tab-chassis" aria-controls="panel-chassis" aria-selected="false" tabindex="-1" data-tech="chassis"><i data-lucide="zap"></i>800 V şasi</button>
+        <button class="tab" role="tab" id="tab-cabin" aria-controls="panel-cabin" aria-selected="false" tabindex="-1" data-tech="cabin"><i data-lucide="armchair"></i>Kabin</button>
       </div>
-      <div class="wrap footer-bottom"><span>© 2026 AURVO (kurgusal)</span><a href="#ust"><span>Başa dön</span><i data-lucide="arrow-up"></i></a></div>
-    </footer>
+      <div class="tab-panel" role="tabpanel" id="panel-aero" aria-labelledby="tab-aero" tabindex="0">
+        <p class="big-stat"><span>0,21</span><small>Cd</small></p>
+        <h3 class="h3">Havayı yönlendiren profil</h3>
+        <p>Kapalı ön yüz, düz taban ve kuyruktaki aktif kanatçık; otoyolda her 100 km'de yaklaşık 1,6 kWh daha az enerji.</p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-light" aria-labelledby="tab-light" tabindex="0" hidden>
+        <p class="big-stat"><span>84</span><small>LED bölge</small></p>
+        <h3 class="h3">Gece görüşü</h3>
+        <p>Matris farlar karşıdan gelen aracı algılayıp yalnızca o bölgeyi kısar; yolun geri kalanı uzun farla aydınlanır.</p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-chassis" aria-labelledby="tab-chassis" tabindex="0" hidden>
+        <p class="big-stat"><span>800</span><small>V</small></p>
+        <h3 class="h3">Alçak, yoğun, serin</h3>
+        <p>Tabana yerleşik 104 kWh batarya ağırlık merkezini 41 cm'ye indirir; 800 V mimari daha ince kablo ve daha az ısı demek.</p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-cabin" aria-labelledby="tab-cabin" tabindex="0" hidden>
+        <p class="big-stat"><span>2+0</span><small>koltuk</small></p>
+        <h3 class="h3">Makas kapılı kokpit</h3>
+        <p>Kapılar yukarı açılır, dar otoparkta bile rahat iniş. Kabinde fiziksel tuşlar ve sessizliği koruyan çift cam.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <dialog class="dialog" aria-labelledby="dialog-title" data-dialog>
-      <form method="dialog" class="dialog-close-form"><button class="icon-btn" value="cancel" aria-label="Kapat"><i data-lucide="x"></i></button></form>
-      <div data-dialog-body>
-        <h2 id="dialog-title">Test sürüşü ayarla</h2>
-        <p class="footnote">Demo formu: bilgiler hiçbir yere gönderilmez ve kaydedilmez.</p>
-        <form class="td-form" novalidate data-td-form>
-          <label>Ad soyad<input name="name" autocomplete="name" required minlength="2" /></label>
-          <label>E-posta<input name="email" type="email" autocomplete="email" required /></label>
-          <label>Stüdyo
-            <select name="studio" required>
-              <option value="">Seç…</option>
-              <option>İstanbul · Karaköy</option><option>Ankara · Çankaya</option><option>İzmir · Alsancak</option>
-            </select>
-          </label>
-          <label>Tarih<input name="date" type="date" required data-min-today /></label>
-          <p class="form-error" role="alert" data-form-error></p>
-          <button class="btn btn-primary" type="submit">Talebi oluştur</button>
-        </form>
+<section class="range" id="menzil" data-shot="range" aria-labelledby="range-title">
+  <div class="wrap range-grid">
+    <header class="section-head">
+      <p class="eyebrow"><span class="num">03</span> Menzil</p>
+      <h2 id="range-title" class="h2">Nereye kadar? Siz söyleyin.</h2>
+      <p class="lead">Hızı, hava sıcaklığını ve klimayı ayarlayın; halka gerçek zamanlı değişir. Değerler örnek bir modelden hesaplanır.</p>
+    </header>
+    <form class="range-controls" data-range-form aria-describedby="range-note">
+      <div class="ctrl">
+        <label for="r-speed"><i data-lucide="gauge"></i>Ortalama hız <output for="r-speed" data-out="speed">110 km/sa</output></label>
+        <input id="r-speed" name="speed" type="range" min="60" max="150" step="5" value="110">
       </div>
-      <div class="dialog-success" hidden data-dialog-success tabindex="-1">
-        <h2>Talebin hazır.</h2>
-        <p data-success-text></p>
-        <form method="dialog"><button class="btn btn-ghost">Kapat</button></form>
+      <div class="ctrl">
+        <label for="r-temp"><i data-lucide="thermometer"></i>Dış sıcaklık <output for="r-temp" data-out="temp">15 °C</output></label>
+        <input id="r-temp" name="temp" type="range" min="-10" max="35" step="1" value="15">
       </div>
-    </dialog>
-  </body>
+      <label class="switch"><input type="checkbox" name="climate" checked><span class="switch-ui" aria-hidden="true"></span><span><i data-lucide="snowflake"></i>Klima / ısıtma açık</span></label>
+      <fieldset class="seg">
+        <legend>Batarya</legend>
+        <label><input type="radio" name="battery" value="std"><span>82 kWh</span></label>
+        <label><input type="radio" name="battery" value="long" checked><span>104 kWh</span></label>
+      </fieldset>
+      <p id="range-note" class="note">WLTP: 612 / 712 km. Gerçek menzil sürüş tarzına göre değişir.</p>
+    </form>
+    <div class="range-viz">
+      <svg class="ring" viewBox="-220 -220 440 440" role="img" aria-labelledby="ring-title ring-desc" data-ring>
+        <title id="ring-title">İstanbul merkezli menzil halkası</title>
+        <desc id="ring-desc" data-ring-desc>Tahmini menzil ve ulaşılabilir şehirler.</desc>
+        <g class="ring-grid" aria-hidden="true">
+          <circle r="50"/><circle r="100"/><circle r="150"/><circle r="200"/>
+          <text x="4" y="-52">250</text><text x="4" y="-102">500</text><text x="4" y="-152">750</text><text x="4" y="-202">1000 km</text>
+        </g>
+        <circle class="ring-fill" r="140" data-ring-fill/>
+        <circle class="ring-edge" r="140" data-ring-edge/>
+        <g data-cities></g>
+        <circle class="ring-home" r="6"/><text class="ring-home-label" x="10" y="4">İstanbul</text>
+      </svg>
+      <div class="range-readout">
+        <p class="readout-label">Tahmini menzil</p>
+        <p class="readout-num" aria-live="polite" data-range-out><span data-range-num>560</span> km</p>
+        <p class="readout-sub" data-range-sub>4 şehre şarjsız ulaşırsınız.</p>
+      </div>
+    </div>
+    <details class="range-table">
+      <summary>Şehir listesi (tablo)</summary>
+      <table><thead><tr><th scope="col">Şehir</th><th scope="col">Mesafe</th><th scope="col">Durum</th></tr></thead><tbody data-range-rows></tbody></table>
+    </details>
+  </div>
+</section>
+
+<section class="config" id="yapilandir" data-shot="config" aria-labelledby="config-title">
+  <div class="wrap config-grid">
+    <header class="section-head">
+      <p class="eyebrow"><span class="num">04</span> Yapılandır</p>
+      <h2 id="config-title" class="h2">Sizin Halo'nuz, gerçek zamanlı.</h2>
+    </header>
+    <div class="config-car car-slot" data-car-slot>
+      <img class="config-fallback" src="/img/poster-hero-960.webp" alt="" width="1440" height="810" loading="lazy" decoding="async">
+      <div class="orbit" data-orbit role="slider" tabindex="0" aria-label="Yapılandırılan aracı döndür (ok tuşları)" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-valuetext="0 derece"></div>
+      <div class="views" role="group" aria-label="Kamera">
+        <button type="button" class="chip" aria-pressed="true" data-view="ext"><i data-lucide="rotate-3d"></i>Dış</button>
+        <button type="button" class="chip" aria-pressed="false" data-view="cabin"><i data-lucide="armchair"></i>Kabin</button>
+        <button type="button" class="chip" aria-pressed="false" data-view="wheel"><i data-lucide="circle-dot"></i>Jant</button>
+      </div>
+    </div>
+    <form class="config-panel" data-config aria-label="Yapılandırma seçenekleri">
+      <div class="cat-bar" role="tablist" aria-label="Seçenek grubu" data-cats>
+        <button type="button" role="tab" aria-selected="true" data-cat="0">Boya</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-cat="1">Yüzey</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-cat="2">Jant</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-cat="3">İç</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-cat="4">Batarya</button>
+      </div>
+      <fieldset><legend>Boya <span class="legend-val" data-val="paint"></span></legend>
+        <div class="swatches">
+          <label class="swatch"><input type="radio" name="paint" value="iyon" checked><span class="swatch-dot" style="--c:#9bc23a" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">İyon Yeşili</span><span class="swatch-price">+42.000 ₺</span></span></label>
+          <label class="swatch"><input type="radio" name="paint" value="kutup"><span class="swatch-dot" style="--c:#e7e6e1" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Kutup Beyazı</span><span class="swatch-price">Dahil</span></span></label>
+          <label class="swatch"><input type="radio" name="paint" value="obsidyen"><span class="swatch-dot" style="--c:#1d1f22" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Obsidyen</span><span class="swatch-price">Dahil</span></span></label>
+          <label class="swatch"><input type="radio" name="paint" value="kizil"><span class="swatch-dot" style="--c:#a3271c" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Kızıl Lav</span><span class="swatch-price">+42.000 ₺</span></span></label>
+          <label class="swatch"><input type="radio" name="paint" value="okyanus"><span class="swatch-dot" style="--c:#1c4f66" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Derin Okyanus</span><span class="swatch-price">+42.000 ₺</span></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="seg"><legend>Yüzey</legend>
+        <label><input type="radio" name="finish" value="parlak" checked><span>Parlak</span></label>
+        <label><input type="radio" name="finish" value="saten"><span>Saten <small>+28.000 ₺</small></span></label>
+        <label><input type="radio" name="finish" value="mat"><span>Mat <small>+64.000 ₺</small></span></label>
+      </fieldset>
+      <fieldset><legend>Jant <span class="legend-val" data-val="rim"></span></legend>
+        <div class="swatches">
+          <label class="swatch"><input type="radio" name="rim" value="grafit" checked><span class="swatch-dot" style="--c:#3a3d42" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Grafit</span><span class="swatch-price">Dahil</span></span></label>
+          <label class="swatch"><input type="radio" name="rim" value="krom"><span class="swatch-dot" style="--c:#d6d8db" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Parlak alaşım</span><span class="swatch-price">+18.000 ₺</span></span></label>
+          <label class="swatch"><input type="radio" name="rim" value="bronz"><span class="swatch-dot" style="--c:#9a7448" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Bronz</span><span class="swatch-price">+24.000 ₺</span></span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>İç döşeme <span class="legend-val" data-val="interior"></span></legend>
+        <div class="swatches">
+          <label class="swatch"><input type="radio" name="interior" value="karmin" checked><span class="swatch-dot" style="--c:#7c1d18" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Karmin deri</span><span class="swatch-price">Dahil</span></span></label>
+          <label class="swatch"><input type="radio" name="interior" value="kum"><span class="swatch-dot" style="--c:#c8b293" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Kum rengi deri</span><span class="swatch-price">+22.000 ₺</span></span></label>
+          <label class="swatch"><input type="radio" name="interior" value="gece"><span class="swatch-dot" style="--c:#1e2a3c" aria-hidden="true"></span><span class="swatch-text"><span class="swatch-name">Gece mavisi</span><span class="swatch-price">+22.000 ₺</span></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="seg"><legend>Batarya</legend>
+        <label><input type="radio" name="battery" value="std"><span>82 kWh · 612 km</span></label>
+        <label><input type="radio" name="battery" value="long" checked><span>104 kWh · 712 km <small>+180.000 ₺</small></span></label>
+      </fieldset>
+      <div class="summary">
+        <p class="summary-label">Anahtar teslim (örnek fiyat)</p>
+        <p class="price" data-price aria-live="polite">—</p>
+        <p class="summary-sub" data-summary></p>
+        <div class="summary-actions">
+          <button type="button" class="btn btn-ghost" data-share><i data-lucide="link"></i>Bağlantıyı kopyala</button>
+          <a class="btn btn-primary" href="#surus">Bu araçla test sürüşü</a>
+        </div>
+        <p class="note" role="status" data-share-status></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="gallery" id="galeri" data-shot="gallery" aria-labelledby="gallery-title">
+  <div class="wrap gallery-head">
+    <header class="section-head">
+      <p class="eyebrow"><span class="num">05</span> Galeri</p>
+      <h2 id="gallery-title" class="h2">Yolda, gece ve gündüz.</h2>
+    </header>
+    <div class="rail-controls">
+      <button class="icon-btn" type="button" data-rail-prev aria-label="Önceki görseller"><i data-lucide="chevron-left"></i></button>
+      <button class="icon-btn" type="button" data-rail-next aria-label="Sonraki görseller"><i data-lucide="chevron-right"></i></button>
+    </div>
+  </div>
+  <div class="rail" data-rail tabindex="0" role="region" aria-label="Galeri, yatay kaydırılabilir">
+    <ul class="rail-list">
+      <li class="rail-item"><button type="button" class="frame" data-full="g-sahil" aria-label="Büyüt: Kıyı yolu, 19:12"><span class="frame-media" style="view-transition-name: none"><picture><source type="image/avif" srcset="/img/g-sahil-640.avif 640w, /img/g-sahil-1280.avif 1280w" sizes="(max-width: 860px) 82vw, 44vw"><source type="image/webp" srcset="/img/g-sahil-640.webp 640w, /img/g-sahil-1280.webp 1280w" sizes="(max-width: 860px) 82vw, 44vw"><img src="/img/g-sahil-1280.webp" alt="Gün batımında kıyı yolunda ilerleyen AURVO Halo" width="1280" height="853" loading="lazy" decoding="async"></picture></span></button><p class="frame-cap"><span class="num">01</span>Kıyı yolu, 19:12</p></li>
+      <li class="rail-item"><button type="button" class="frame" data-full="g-kapadokya" aria-label="Büyüt: Kapadokya, 06:05"><span class="frame-media" style="view-transition-name: none"><picture><source type="image/avif" srcset="/img/g-kapadokya-640.avif 640w, /img/g-kapadokya-1280.avif 1280w" sizes="(max-width: 860px) 82vw, 44vw"><source type="image/webp" srcset="/img/g-kapadokya-640.webp 640w, /img/g-kapadokya-1280.webp 1280w" sizes="(max-width: 860px) 82vw, 44vw"><img src="/img/g-kapadokya-1280.webp" alt="Şafakta Kapadokya peribacaları önünde duran AURVO Halo" width="1280" height="853" loading="lazy" decoding="async"></picture></span></button><p class="frame-cap"><span class="num">02</span>Kapadokya, 06:05</p></li>
+      <li class="rail-item"><button type="button" class="frame" data-full="g-tunel" aria-label="Büyüt: Tünel, 23:40"><span class="frame-media" style="view-transition-name: none"><picture><source type="image/avif" srcset="/img/g-tunel-640.avif 640w, /img/g-tunel-1280.avif 1280w" sizes="(max-width: 860px) 82vw, 44vw"><source type="image/webp" srcset="/img/g-tunel-640.webp 640w, /img/g-tunel-1280.webp 1280w" sizes="(max-width: 860px) 82vw, 44vw"><img src="/img/g-tunel-1280.webp" alt="Işıklı bir tünelde hızla ilerleyen AURVO Halo" width="1280" height="853" loading="lazy" decoding="async"></picture></span></button><p class="frame-cap"><span class="num">03</span>Tünel, 23:40</p></li>
+      <li class="rail-item"><button type="button" class="frame" data-full="g-sarj" aria-label="Büyüt: Şarj, 02:15"><span class="frame-media" style="view-transition-name: none"><picture><source type="image/avif" srcset="/img/g-sarj-640.avif 640w, /img/g-sarj-1280.avif 1280w" sizes="(max-width: 860px) 82vw, 44vw"><source type="image/webp" srcset="/img/g-sarj-640.webp 640w, /img/g-sarj-1280.webp 1280w" sizes="(max-width: 860px) 82vw, 44vw"><img src="/img/g-sarj-1280.webp" alt="Gece bir şarj istasyonunda şarj olan AURVO Halo" width="1280" height="853" loading="lazy" decoding="async"></picture></span></button><p class="frame-cap"><span class="num">04</span>Şarj, 02:15</p></li>
+      <li class="rail-item"><button type="button" class="frame" data-full="g-studyo" aria-label="Büyüt: Stüdyo"><span class="frame-media" style="view-transition-name: none"><picture><source type="image/avif" srcset="/img/g-studyo-640.avif 640w, /img/g-studyo-1280.avif 1280w" sizes="(max-width: 860px) 82vw, 44vw"><source type="image/webp" srcset="/img/g-studyo-640.webp 640w, /img/g-studyo-1280.webp 1280w" sizes="(max-width: 860px) 82vw, 44vw"><img src="/img/g-studyo-1280.webp" alt="Stüdyoda makas kapıları açık AURVO Halo" width="1280" height="853" loading="lazy" decoding="async"></picture></span></button><p class="frame-cap"><span class="num">05</span>Stüdyo</p></li>
+    </ul>
+  </div>
+  <dialog class="lightbox" data-lightbox aria-label="Görsel">
+    <figure><img data-lightbox-img alt="" width="1280" height="853"><figcaption data-lightbox-cap></figcaption></figure>
+    <button class="icon-btn lightbox-close" type="button" data-lightbox-close aria-label="Kapat"><i data-lucide="x"></i></button>
+  </dialog>
+</section>
+
+<section class="press" id="basin" data-shot="press" aria-labelledby="press-title">
+  <div class="wrap press-grid">
+    <header class="section-head">
+      <p class="eyebrow"><span class="num">06</span> Basın</p>
+      <h2 id="press-title" class="h2">Sürenler ne diyor?</h2>
+      <p class="note">Örnek alıntılar; kurgusal yayınlar.</p>
+    </header>
+    <div class="deck" data-deck role="group" aria-roledescription="alıntı destesi" aria-label="Basın alıntıları">
+      <figure class="quote" data-card><blockquote><p>"Halo'nun en etkileyici yanı hızı değil; 180 km/sa'te bile kabinde fısıltıyla konuşabilmeniz."</p></blockquote><figcaption><strong>Otoyol Dergisi</strong><span>Kasım 2026 · 5/5</span></figcaption></figure>
+      <figure class="quote" data-card><blockquote><p>"Makas kapılar şov için değil: dar bir İstanbul otoparkında inip binmenin en zarif yolu."</p></blockquote><figcaption><strong>Şehir &amp; Motor</strong><span>Ekim 2026 · 4,5/5</span></figcaption></figure>
+      <figure class="quote" data-card><blockquote><p>"İstanbul–Ankara arasını tek şarjla, klimayla ve %31 batarya kalarak bitirdik."</p></blockquote><figcaption><strong>EV Test Masası</strong><span>Eylül 2026 · ölçüm</span></figcaption></figure>
+      <figure class="quote" data-card><blockquote><p>"Yapılandırıcıdan seçtiğiniz bronz jant, gerçekte de aynı sıcaklıkta parlıyor."</p></blockquote><figcaption><strong>Tasarım Gündemi</strong><span>Ağustos 2026</span></figcaption></figure>
+    </div>
+    <div class="deck-controls">
+      <button class="icon-btn" type="button" data-deck-prev aria-label="Önceki alıntı"><i data-lucide="chevron-left"></i></button>
+      <p class="deck-count" aria-live="polite" data-deck-count>1 / 4</p>
+      <button class="icon-btn" type="button" data-deck-next aria-label="Sonraki alıntı"><i data-lucide="chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<section class="drive" id="surus" data-shot="drive" aria-labelledby="drive-title">
+  <div class="wrap drive-grid">
+    <header class="section-head">
+      <p class="eyebrow"><span class="num">07</span> Test sürüşü</p>
+      <h2 id="drive-title" class="h2">Sessizliği bizzat dinleyin.</h2>
+      <p class="lead">İmleci aracın üzerinde gezdirin; ışık boyada dolaşır. Randevunuzu onayladığınızda Halo sizi farlarıyla selamlar.</p>
+    </header>
+    <div class="drive-car car-slot" data-car-slot data-pointer-light>
+      <img class="drive-fallback" src="/img/poster-hero-960.webp" alt="" width="1440" height="810" loading="lazy" decoding="async">
+    </div>
+    <form class="booking" data-booking novalidate>
+      <div class="field"><label for="b-name">Ad soyad</label><input id="b-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" data-err="name"></p></div>
+      <div class="field"><label for="b-email">E-posta</label><input id="b-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email"><p class="err" id="e-email" data-err="email"></p></div>
+      <fieldset class="chips-field" aria-describedby="e-city"><legend>Showroom</legend>
+        <div class="chips"><label><input type="radio" name="city" value="istanbul"><span><i data-lucide="map-pin"></i>İstanbul</span></label><label><input type="radio" name="city" value="ankara"><span><i data-lucide="map-pin"></i>Ankara</span></label><label><input type="radio" name="city" value="izmir"><span><i data-lucide="map-pin"></i>İzmir</span></label></div>
+        <p class="err" id="e-city" data-err="city"></p>
+      </fieldset>
+      <div class="field"><label for="b-date">Tarih</label><input id="b-date" name="date" type="date" required aria-describedby="e-date" data-date><p class="err" id="e-date" data-err="date"></p></div>
+      <fieldset class="chips-field" aria-describedby="e-slot"><legend>Saat</legend>
+        <div class="chips"><label><input type="radio" name="slot" value="10:00"><span>10:00</span></label><label><input type="radio" name="slot" value="12:30"><span>12:30</span></label><label><input type="radio" name="slot" value="15:00"><span>15:00</span></label><label><input type="radio" name="slot" value="17:30"><span>17:30</span></label></div>
+        <p class="err" id="e-slot" data-err="slot"></p>
+      </fieldset>
+      <label class="check"><input type="checkbox" name="consent" aria-describedby="e-consent"><span>Randevu için benimle iletişime geçilmesini kabul ediyorum.</span></label>
+      <p class="err" id="e-consent" data-err="consent"></p>
+      <button class="btn btn-primary btn-block" type="submit"><i data-lucide="calendar-check"></i>Randevuyu onayla</button>
+      <p class="form-status" role="status" data-booking-status></p>
+      <p class="note">Bu bir tasarım denemesidir: veriler hiçbir yere gönderilmez.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer" data-shot="park">
+  <div class="wrap footer-grid">
+    <div class="footer-park car-slot" data-car-slot></div>
+    <div class="footer-brand">
+      <p class="brand"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 26 16 5l12 21h-5.2L16 14.2 9.2 26z" fill="currentColor"/><path d="M12.6 22h6.8L16 16z" fill="currentColor" opacity=".55"/></svg><span>AURVO</span></p>
+      <p class="footer-note">AURVO kurgusal bir markadır. Değerler, fiyatlar ve alıntılar örnektir.</p>
+      <button class="btn btn-ghost" type="button" data-top><i data-lucide="arrow-up"></i>Geri vites: başa dön</button>
+    </div>
+    <nav class="footer-nav" aria-label="Alt menü">
+      <a href="#hikaye">Hikâye</a><a href="#teknik">Teknik</a><a href="#menzil">Menzil</a><a href="#yapilandir">Yapılandır</a><a href="#galeri">Galeri</a><a href="#surus">Test sürüşü</a>
+    </nav>
+    <p class="credit">3B model: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" rel="noopener">"Car Concept"</a> — Eric Chadwick, Darmstadt Graphics Group GmbH, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>; logolar kaldırıldı, sıkıştırıldı ve yeniden renklendirildi. Galeri görselleri yapay zekâ ile üretilmiştir. İkonlar: Lucide (ISC).</p>
+  </div>
+</footer>
+<script type="module" src="/src/main.ts"></script>
+</body>
 </html>

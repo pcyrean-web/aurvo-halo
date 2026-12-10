@@ -1,0 +1,14 @@
+import { NodeIO } from "@gltf-transform/core";
+import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
+import draco3d from "draco3dgltf";
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ "draco3d.decoder": await draco3d.createDecoderModule() });
+const doc = await io.read(process.argv[2]);
+const root = doc.getRoot();
+const walk = (n, d) => { const m = n.getMesh(); console.log("  ".repeat(d) + n.getName() + (m ? " [" + m.listPrimitives().map(p => p.getMaterial()?.getName()).join(",") + "]" : "") + " t=" + n.getTranslation().map(v=>v.toFixed(2)).join(",")); n.listChildren().forEach(c => walk(c, d + 1)); };
+root.listScenes()[0].listChildren().forEach(n => walk(n, 0));
+console.log("MATERIALS");
+for (const m of root.listMaterials()) console.log(m.getName(), m.getBaseColorFactor().map(v=>v.toFixed(2)).join(","), "met", m.getMetallicFactor(), "rough", m.getRoughnessFactor(), "tex", m.getBaseColorTexture()?.getName() ?? "-", m.listExtensions().map(e => e.extensionName).join(","));
+console.log("TEXTURES");
+for (const t of root.listTextures()) console.log(t.getName(), t.getURI(), t.getMimeType(), t.getSize()?.join("x"), Math.round(t.getImage().byteLength / 1024) + "KB");
+const v = root.listExtensionsUsed().find(e => e.extensionName === "KHR_materials_variants");
+if (v) console.log("VARIANTS", v.listVariants().map(x => x.getName()).join(","));

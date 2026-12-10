@@ -1,0 +1,28 @@
+// Yalnızca geliştirme: çekimleri tek tek denemek için (derlemeye girmez).
+import { Stage } from "./stage/stage";
+import { loadCar } from "./stage/car";
+import { frameSlot, shot } from "./lib/shots";
+import { SHOTS, STORY } from "./stage/shots-def";
+import { PAINTS, FINISHES, RIMS, INTERIORS } from "./lib/config";
+const q = new URLSearchParams(location.search);
+const canvas = document.getElementById("c") as HTMLCanvasElement;
+const stage = new Stage(canvas, 2);
+stage.resize(innerWidth, innerHeight);
+stage.setTheme({ dark: q.get("t") !== "light", bg: q.get("t") === "light" ? "#eeefe9" : "#101513" });
+if (q.get("transparent")) document.body.style.background = "transparent";
+if (q.get("t") === "light") document.body.style.background = "#eeefe9";
+const car = await loadCar(q.get("m") ?? "/model/aurvo-halo.glb");
+stage.setCar(car);
+const p = PAINTS.find((x) => x.id === (q.get("paint") ?? "iyon")) ?? PAINTS[0]!;
+car.setPaint(p, FINISHES.find((x) => x.id === (q.get("finish") ?? "parlak")) ?? FINISHES[0]!);
+car.setRim(RIMS.find((x) => x.id === (q.get("rim") ?? "grafit")) ?? RIMS[0]!);
+car.setInterior(INTERIORS.find((x) => x.id === (q.get("int") ?? "karmin")) ?? INTERIORS[0]!);
+const named = q.get("name");
+const story = q.get("story");
+let s = named ? (SHOTS as Record<string, ReturnType<typeof shot>>)[named] ?? shot({}) : story ? (STORY[Number(story)]?.[1] ?? shot({})) : shot({});
+s = { ...s, ...(JSON.parse(q.get("s") ?? "{}") as object) };
+if (q.get("fit")) s = frameSlot(s, { left: 0, top: 0, width: innerWidth, height: innerHeight }, innerWidth, innerHeight);
+if (q.get("bg")) document.body.style.background = q.get("bg") ?? "";
+stage.apply(s, 0, { x: 0, y: 0 }, 0);
+stage.render();
+document.title = "ready";
