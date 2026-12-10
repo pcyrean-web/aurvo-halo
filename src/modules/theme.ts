@@ -7,7 +7,7 @@ export const currentTheme = (): Theme => (document.documentElement.dataset.theme
 
 export function applyTheme(t: Theme): void {
   document.documentElement.dataset.theme = t;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "dark" ? "#121513" : "#f7f6f1");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "dark" ? "#0f1a15" : "#efefe6");
   const btn = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
   btn?.setAttribute("aria-label", t === "dark" ? "Açık temaya geç" : "Koyu temaya geç");
   window.dispatchEvent(new CustomEvent<Theme>("themechange", { detail: t }));

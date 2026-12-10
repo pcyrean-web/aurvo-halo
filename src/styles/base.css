@@ -26,7 +26,7 @@ main:focus, section:focus { outline: none; }
 
 /* Düğmeler: varsayılan, hover, focus-visible, active, disabled */
 .btn {
-  --btn-bg: transparent; --btn-fg: var(--fg); --btn-border: var(--border);
+  --btn-bg: transparent; --btn-fg: var(--fg); --btn-border: var(--border-ui);
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 48px; padding: 0 var(--s-5);
   border-radius: var(--radius-pill); border: 1px solid var(--btn-border); background: var(--btn-bg); color: var(--btn-fg);
   font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap;
@@ -37,14 +37,14 @@ main:focus, section:focus { outline: none; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .btn-sm { min-height: 40px; padding: 0 var(--s-4); font-size: 0.92rem; }
 .btn-primary { --btn-bg: var(--accent); --btn-fg: var(--on-accent); --btn-border: var(--accent); }
-.btn-primary:hover { --btn-bg: oklch(0.94 0.17 125); }
+.btn-primary:hover { --btn-bg: var(--accent-hover); --btn-border: var(--accent-hover); }
 .btn-ghost:hover { --btn-border: var(--fg); }
-.btn-dark { --btn-bg: var(--ink-950); --btn-fg: oklch(0.97 0.01 120); --btn-border: var(--ink-950); }
-.btn-outline-dark { --btn-fg: var(--ink-950); --btn-border: oklch(0.2 0.03 130 / 0.45); }
-.btn-outline-dark:hover { --btn-border: var(--ink-950); }
+.btn-dark { --btn-bg: var(--cta-btn-bg); --btn-fg: var(--cta-btn-fg); --btn-border: var(--cta-btn-bg); }
+.btn-outline-dark { --btn-fg: var(--cta-fg); --btn-border: var(--cta-outline); }
+.btn-outline-dark:hover { --btn-bg: color-mix(in oklch, var(--cta-fg) 12%, transparent); }
 .icon-btn {
   display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-pill);
-  border: 1px solid var(--border); background: transparent; cursor: pointer; color: var(--fg);
+  border: 1px solid var(--border-ui); background: transparent; cursor: pointer; color: var(--fg);
   transition: border-color var(--dur-2), transform var(--dur-1) var(--ease-out);
 }
 .icon-btn:hover { border-color: var(--fg); }

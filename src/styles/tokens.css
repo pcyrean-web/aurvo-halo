@@ -26,34 +26,51 @@
   --step-hero: clamp(3rem, 1rem + 9vw, 9.5rem);
 }
 
+/* Koyu tema: yeşile çalan, tonlu koyu zemin (saf siyah değil) + 3 belirgin yüzey seviyesi. */
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: var(--ink-950);
-  --bg-elev: var(--ink-900);
-  --bg-elev-2: var(--ink-800);
-  --fg: oklch(0.96 0.006 120);
-  --fg-muted: oklch(0.76 0.012 130);
-  --border: oklch(0.32 0.01 150);
-  --accent: var(--lime-300);
-  --accent-text: var(--lime-300);
+  --bg: oklch(0.19 0.017 165);
+  --bg-elev: oklch(0.265 0.019 165);
+  --bg-elev-2: oklch(0.34 0.021 165);
+  --fg: oklch(0.975 0.006 120);
+  --fg-muted: oklch(0.84 0.014 150);
+  --border: oklch(0.48 0.022 165);      /* kart/bölüm ayırıcı (dekoratif) */
+  --border-ui: oklch(0.62 0.025 160);  /* form alanı, seçenek, düğme çerçevesi (≥3:1) */
+  --accent: oklch(0.88 0.17 125);
+  --accent-hover: oklch(0.93 0.15 125);
+  --accent-text: oklch(0.88 0.17 125);
   --on-accent: oklch(0.2 0.03 130);
-  --hero-car: #d9ddd6;
-  --header-bg: oklch(0.15 0.006 150 / 0.72);
+  --danger-text: oklch(0.8 0.14 25);
+  --hero-car: #dfe3da;
+  --header-bg: oklch(0.19 0.017 165 / 0.84);
   --shadow-soft: 0 30px 80px -40px oklch(0 0 0 / 0.8);
+  --cta-bg: var(--accent); --cta-fg: oklch(0.2 0.03 130);
+  --cta-btn-bg: oklch(0.2 0.02 165); --cta-btn-fg: oklch(0.97 0.01 120);
+  --cta-outline: oklch(0.2 0.03 130);
+  --gl-opacity: 0.85;
 }
 
+/* Açık tema: tonlu krem zemin, beyaz kartlar, koyu yeşil vurgu (parlak limon yalnızca koyu temada). */
 [data-theme="light"] {
   color-scheme: light;
-  --bg: var(--paper-50);
-  --bg-elev: oklch(1 0 0);
-  --bg-elev-2: var(--paper-100);
-  --fg: oklch(0.2 0.01 150);
-  --fg-muted: oklch(0.42 0.012 150);
-  --border: oklch(0.86 0.01 120);
-  --accent: var(--lime-300);
-  --accent-text: var(--lime-600);
-  --on-accent: oklch(0.2 0.03 130);
-  --hero-car: #22272a;
-  --header-bg: oklch(0.975 0.006 100 / 0.78);
+  --bg: oklch(0.945 0.012 110);
+  --bg-elev: oklch(0.995 0.003 110);
+  --bg-elev-2: oklch(0.875 0.016 110);
+  --fg: oklch(0.2 0.015 160);
+  --fg-muted: oklch(0.4 0.018 160);
+  --border: oklch(0.73 0.018 120);
+  --border-ui: oklch(0.55 0.02 150);
+  --accent: oklch(0.44 0.12 138);
+  --accent-hover: oklch(0.38 0.11 138);
+  --accent-text: oklch(0.4 0.12 138);
+  --on-accent: oklch(0.99 0.005 120);
+  --danger-text: oklch(0.47 0.18 28);
+  --hero-car: #1f2527;
+  --header-bg: oklch(0.945 0.012 110 / 0.86);
   --shadow-soft: 0 30px 70px -45px oklch(0.3 0.02 150 / 0.45);
+  --cta-bg: oklch(0.24 0.03 165); --cta-fg: oklch(0.97 0.008 110);
+  --cta-btn-bg: oklch(0.88 0.17 125); --cta-btn-fg: oklch(0.2 0.03 130);
+  --cta-outline: oklch(0.97 0.008 110);
+  --gl-opacity: 0.55;
+  --card-shadow: 0 1px 2px oklch(0.3 0.02 150 / 0.1), 0 14px 32px -20px oklch(0.3 0.02 150 / 0.3);
 }

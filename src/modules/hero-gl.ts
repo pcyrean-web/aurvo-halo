@@ -17,12 +17,11 @@ void main(){
     float d=abs(uv.y-y);
     a+=exp(-d*d*7000.)*.5+exp(-d*d*260.)*.07;
   }
-  a*=smoothstep(0.,.35,uv.x)*k;
-  a=clamp(a,0.,1.);
+  a=clamp(a*smoothstep(0.,.35,uv.x),0.,1.)*k;
   gl_FragColor=vec4(c*a,a);
 }`;
 
-const COLORS = { dark: [0.78, 0.95, 0.31], light: [0.32, 0.5, 0.12] } as const;
+const COLORS = { dark: [0.5, 0.72, 0.22], light: [0.3, 0.5, 0.14] } as const;
 
 export function initHeroGL(motion: boolean): void {
   const canvas = document.querySelector<HTMLCanvasElement>("[data-hero-gl]");
@@ -62,7 +61,7 @@ export function initHeroGL(motion: boolean): void {
     const t = currentTheme();
     const c = COLORS[t];
     gl.uniform3f(uC, c[0], c[1], c[2]);
-    gl.uniform1f(uK, t === "dark" ? 1 : 0.8);
+    gl.uniform1f(uK, t === "dark" ? 0.36 : 0.4); // üst sınır: metin arkasındaki en kötü kare için bkz. contrast.mjs
   };
   const draw = (time: number): void => { gl.uniform1f(uT, time); gl.drawArrays(gl.TRIANGLES, 0, 3); };
 
